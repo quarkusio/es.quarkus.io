@@ -26,27 +26,33 @@ msgstr "Esta guía es un complemento de las guías xref:building-native-image.ad
 msgid "<<native-memory-management,Native Memory Management>>"
 msgstr "xref:native-memory-management[Gestión de memoria nativa]"
 
+#, fuzzy
 msgid "<<native-image-agent-integration,Native Image Tracing Agent Integration>>"
-msgstr ""
+msgstr "xref:native-image-agent-integration[Integración del agente de trazado de imágenes nativo]"
 
 #, fuzzy
 msgid "<<inspecting-and-debugging,Inspecting and Debugging Native Executables>>"
 msgstr "xref:inspecting-and-debugging[Inspección y depuración de ejecutables nativos]"
 
+#, fuzzy
 msgid "<<native-testing,Advanced Native Testing>>"
-msgstr ""
+msgstr "xref:native-testing[Pruebas nativas avanzadas]"
 
+#, fuzzy
 msgid "<<native-container-options,Advanced Container Image Options>>"
-msgstr ""
+msgstr "xref:native-container-options[Opciones avanzadas de imágenes de contenedores]"
 
+#, fuzzy
 msgid "<<native-ci-cd,CI/CD and Build Pipeline Options>>"
-msgstr ""
+msgstr "xref:native-ci-cd[Opciones de CI/CD y del proceso de compilación]"
 
+#, fuzzy
 msgid "<<native-monitoring,Monitoring Options>>"
-msgstr ""
+msgstr "xref:native-monitoring[Opciones de supervisión]"
 
+#, fuzzy
 msgid "<<native-bundles,Native Image Bundles>>"
-msgstr ""
+msgstr "xref:native-bundles[Paquetes de imágenes nativas]"
 
 #, fuzzy
 msgid "<<native-faq,Frequently Asked Questions>>"
@@ -750,8 +756,9 @@ msgstr "Requisitos y supuestos"
 msgid "This debugging guide has the following requirements:"
 msgstr "Esta guía tiene los siguientes requisitos:"
 
+#, fuzzy
 msgid "JDK {jdk-version-earliest}+ installed with `JAVA_HOME` configured appropriately"
-msgstr ""
+msgstr "JDK {jdk-version-earliest} instalado con `JAVA_HOME` configurado correctamente"
 
 #, fuzzy
 msgid "Apache Maven {maven-version}"
@@ -1523,297 +1530,372 @@ msgid ""
 "link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/debugging-and-diagnostics/DebugInfo/[GraalVM Debug Info Feature] guide."
 msgstr "Ahora podemos examinar la línea `169` y obtener un primer indicio de lo que puede estar mal (en este caso vemos que falla en la primera lectura de src que contiene la dirección `0x0000` ), o recorrer la pila utilizando `gdb` 's `up` comando para ver qué parte de nuestro código condujo a esta situación. Para obtener más información sobre el uso de `gdb` para depurar ejecutables nativos, consulte la guía de link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/debugging-and-diagnostics/DebugInfo/[funciones de depuración de información de GraalVM] ."
 
+#, fuzzy
 msgid "Advanced Native Testing"
-msgstr ""
+msgstr "Pruebas nativas avanzadas"
 
+#, fuzzy
 msgid ""
 "The xref:building-native-image.adoc[Building a Native Executable] guide covers the basics of testing native executables.\n"
 "This section covers advanced testing topics: test profiles, Java preview features, excluding tests, and testing a pre-built binary."
-msgstr ""
+msgstr "La guía xref:building-native-image.adoc[«Creación de un ejecutable nativo»] aborda los aspectos básicos de las pruebas de ejecutables nativos. En esta sección se tratan temas avanzados relacionados con las pruebas: perfiles de prueba, funciones de vista previa de Java, exclusión de pruebas y pruebas de un binario precompilado."
 
 msgid "Profiles"
 msgstr "Perfiles"
 
+#, fuzzy
 msgid "By default, integration tests both *build* and *run* the native executable using the `prod` profile."
-msgstr ""
+msgstr "La primera etapa construye el ejecutable nativo utilizando Maven o Gradle"
 
+#, fuzzy
 msgid ""
 "You can override the profile the executable *runs* with during the test using the `quarkus.test.integration-test-profile` property.\n"
 "Either by adding it to `application.properties` or by appending it to the command line:\n"
 "`./mvnw verify -Dnative -Dquarkus.test.integration-test-profile=test`.\n"
 "Your `%test.` prefixed properties will be used at the test runtime."
-msgstr ""
+msgstr "Puede anular el perfil con el que *se ejecuta* el ejecutable durante la prueba utilizando la propiedad `quarkus.test.integration-test-profile` . Ya sea añadiéndola a `application.properties` o anexándola a la línea de comandos: `./mvnw verify -Dnative -Dquarkus.test.integration-test-profile=test` . Sus propiedades prefijadas en `%test.` se utilizarán durante la ejecución de la prueba."
 
+#, fuzzy
 msgid ""
 "You can override the profile the executable is *built* with and *runs* with using the `quarkus.profile=test` property, e.g.\n"
 "`./mvnw clean verify -Dnative -Dquarkus.profile=test`. This might come handy if there are test specific resources to be processed,\n"
 "such as importing test data into the database."
-msgstr ""
+msgstr "Puede anular el perfil con el que se *construye* y *ejecuta* el ejecutable utilizando la propiedad `quarkus.profile=test` , por ejemplo `./mvnw clean verify -Dnative -Dquarkus.profile=test` . Esto puede resultar útil si hay que procesar recursos específicos de la prueba, como la importación de datos de la prueba a la base de datos."
 
+#, fuzzy
 msgid ""
 "With the aforementioned example in your `application.properties`, your Hibernate ORM managed database will be populated with test\n"
 "data both during the JVM mode test run and during the native mode test run. The production\n"
 "executable will contain only the `version.txt` resource, no superfluous test data."
-msgstr ""
+msgstr "Con el ejemplo mencionado en su `application.properties` , su base de datos gestionada por Hibernate ORM se poblará con datos de prueba tanto durante la ejecución de la prueba en modo JVM como durante la ejecución de la prueba en modo nativo. El ejecutable de producción contendrá únicamente el recurso `version.txt` , sin datos de prueba superfluos."
 
+#, fuzzy
 msgid ""
 "The executable built with `-Dquarkus.profile=test` is not suitable for production deployment.\n"
 "It contains your test resources files and settings. Once the testing is done, the executable would have to be built again,\n"
 "using the default, `prod` profile."
-msgstr ""
+msgstr "El ejecutable construido con `-Dquarkus.profile=test` no es adecuado para el despliegue en producción. Contiene sus archivos de recursos y configuraciones de prueba. Una vez realizadas las pruebas, el ejecutable tendría que construirse de nuevo, utilizando el perfil por defecto, `prod` ."
 
+#, fuzzy
 msgid ""
 "Alternatively, if you need to specify specific properties when running tests against the native executable\n"
 "built using the `prod` profile, an option is to put those properties in file `src/test/resources/application-nativeit.yaml`, and refer to it from the `failsafe` plugin configuration using the `QUARKUS_CONFIG_LOCATIONS` environment variable. For instance:"
-msgstr ""
+msgstr "Alternativamente, si necesita especificar propiedades concretas al ejecutar pruebas contra el ejecutable nativo construido utilizando el perfil `prod` , una opción es poner esas propiedades en el archivo `src/test/resources/application-nativeit.yaml` , y referirse a él desde la configuración del plugin `failsafe` utilizando la variable de entorno `QUARKUS_CONFIG_LOCATIONS` . Por ejemplo:"
 
+#, fuzzy
 msgid "Java preview features"
-msgstr ""
+msgstr "Características de la vista previa de Java"
 
+#, fuzzy
 msgid ""
 "Java code that relies on preview features requires special attention.\n"
 "To test a native executable, this means that the `--enable-preview` flag needs to be passed to the Surefire plugin.\n"
 "Adding `<argLine>--enable-preview</argLine>` to its `configuration` section is one way to do so."
-msgstr ""
+msgstr "El código Java que depende de las funciones de vista previa requiere una atención especial. Para probar un ejecutable nativo, esto significa que es necesario pasar la bandera `--enable-preview` al complemento Surefire. Añadir `<argLine>--enable-preview</argLine>` a su sección `configuration` es una forma de hacerlo."
 
+#, fuzzy
 msgid "Excluding tests when running as a native executable"
-msgstr ""
+msgstr "Excluir las pruebas cuando se ejecuta como un ejecutable nativo"
 
+#, fuzzy
 msgid ""
 "When running tests this way, the only things that actually run natively are your application endpoints, which\n"
 "you can only test via HTTP calls. Your test code does not actually run natively, so if you are testing code\n"
 "that does not call your HTTP endpoints, it's probably not a good idea to run them as part of native tests."
-msgstr ""
+msgstr "Al ejecutar las pruebas de esta manera, las únicas cosas que realmente se ejecutan de forma nativa son los puntos finales de su aplicación, que sólo puede probar a través de llamadas HTTP. Su código de prueba no se ejecuta realmente de forma nativa, por lo que si está probando código que no llama a sus puntos finales HTTP, probablemente no sea una buena idea ejecutarlos como parte de las pruebas nativas."
 
+#, fuzzy
 msgid ""
 "If you share your test class between JVM and native executions like we advise above, you can mark certain tests\n"
 "with the `@DisabledOnIntegrationTest` annotation in order to skip them when testing against a native image."
-msgstr ""
+msgstr "Si comparte su clase de prueba entre la JVM y las ejecuciones nativas como aconsejamos anteriormente, puede marcar ciertas pruebas con la anotación `@DisabledOnIntegrationTest` para omitirlas al realizar pruebas contra una imagen nativa."
 
+#, fuzzy
 msgid ""
 "Using `@DisabledOnIntegrationTest` will also disable the test in all integration test instances, including\n"
 "testing the application in JVM mode, in a container image, and native image."
-msgstr ""
+msgstr "El uso de `@DisabledOnIntegrationTest` también desactivará la prueba en todas las instancias de pruebas de integración, incluidas las pruebas de la aplicación en modo JVM, en una imagen de contenedor y en una imagen nativa."
 
+#, fuzzy
 msgid "Testing an existing native executable"
-msgstr ""
+msgstr "Probar un ejecutable nativo existente"
 
+#, fuzzy
 msgid ""
 "It is also possible to re-run the tests against a native executable that has already been built. To do this run\n"
 "`./mvnw test-compile failsafe:integration-test -Dnative`. This will discover the existing native image and run the tests against it using failsafe."
-msgstr ""
+msgstr "También es posible volver a ejecutar las pruebas contra un ejecutable nativo ya construido. Para ello ejecute `./mvnw test-compile failsafe:integration-test -Dnative` . Esto descubrirá la imagen nativa existente y ejecutará las pruebas contra ella utilizando failsafe."
 
+#, fuzzy
 msgid ""
 "If the process cannot find the native image for some reason, or you want to test a native image that is no longer in the\n"
 "target directory you can specify the executable with the `-Dnative.image.path=` system property."
-msgstr ""
+msgstr "Si el proceso no puede encontrar la imagen nativa por alguna razón, o si desea probar una imagen nativa que ya no se encuentra en el directorio de destino, puede especificar el ejecutable con la propiedad del sistema `-Dnative.image.path=` ."
 
+#, fuzzy
 msgid "Advanced Container Image Options"
-msgstr ""
+msgstr "Opciones avanzadas de imágenes de contenedores"
 
+#, fuzzy
 msgid ""
 "The xref:building-native-image.adoc[Building a Native Executable] guide covers the basics of creating containers with the micro base image and the container-image extensions.\n"
 "This section covers additional container strategies: the minimal (UBI) base image, multi-stage Docker builds, distroless images, scratch images, static linking, and UPX compression."
-msgstr ""
+msgstr "La guía xref:building-native-image.adoc[«Creación de un ejecutable nativo»] aborda los conceptos básicos para crear contenedores con la imagen base «micro» y las extensiones de imagen de contenedor. En esta sección se tratan estrategias adicionales para la creación de contenedores: la imagen base mínima (UBI), las compilaciones de Docker en varias etapas, las imágenes «distroless», las imágenes «scratch», la vinculación estática y la compresión UPX."
 
+#, fuzzy
 msgid "Using the minimal base image"
-msgstr ""
+msgstr "Uso de la imagen base mínima"
 
+#, fuzzy
 msgid "The project generation provides a `Dockerfile.native` in the `src/main/docker` directory with the following content:"
-msgstr ""
+msgstr "La generación del proyecto crea un archivo « `Dockerfile.native` » en el directorio « `src/main/docker` » con el siguiente contenido:"
 
+#, fuzzy
 msgid ""
 "The UBI minimal image is bigger than the micro image mentioned in the xref:building-native-image.adoc[Building a Native Executable] guide.\n"
 "It contains more utilities such as the `microdnf` package manager."
-msgstr ""
+msgstr "La imagen mínima de UBI es más grande que la «microimagen» mencionada en la guía xref:building-native-image.adoc[«Creación de un ejecutable nativo] ». Contiene más utilidades, como el gestor de paquetes « `microdnf` »."
 
+#, fuzzy
 msgid "Using a multi-stage Docker build"
-msgstr ""
+msgstr "Utilización de una compilación Docker de varias etapas"
 
+#, fuzzy
 msgid ""
 "You may want to build the native executable directly in a container without having a final container containing the build tools.\n"
 "That approach is possible with a multi-stage Docker build:"
-msgstr ""
+msgstr "Puede que desee construir el ejecutable nativo directamente en un contenedor sin tener un contenedor final que contenga las herramientas de construcción. Ese enfoque es posible con una construcción Docker de varias etapas:"
 
+#, fuzzy
 msgid "The first stage builds the native executable using Maven or Gradle"
-msgstr ""
+msgstr "La primera etapa construye el ejecutable nativo utilizando Maven o Gradle"
 
+#, fuzzy
 msgid "The second stage is a minimal image copying the produced native executable"
-msgstr ""
+msgstr "La segunda etapa es una imagen mínima que copia el ejecutable nativo producido"
 
+#, fuzzy
 msgid "Before building a container image from the Dockerfiles shown below, you need to update the default `.dockerignore` file, as it filters everything except the `target` directory. In order to build inside a container, you need to copy the `src` directory. Thus, edit your `.dockerignore` and remove the `*` line."
-msgstr ""
+msgstr "Antes de lanzar nuestra construcción Docker, necesitamos actualizar el archivo por defecto `.dockerignore` ya que filtra todo excepto el directorio `target`. Como planeamos construir dentro de un contenedor, necesitamos copiar el directorio `src`. Por lo tanto, edita tu `.dockerignore` y actualiza el contenido."
 
+#, fuzzy
 msgid "Such a multi-stage build can be achieved as follows:"
-msgstr ""
+msgstr "Este tipo de construcción en varias etapas puede lograrse de la siguiente manera:"
 
+#, fuzzy
 msgid "Sample Dockerfile for building with Maven:"
-msgstr ""
+msgstr "Ejemplo de archivo Docker para construir con Maven:"
 
+#, fuzzy
 msgid "Save this file in `src/main/docker/Dockerfile.multistage` as it is not included in the getting started quickstart."
-msgstr ""
+msgstr "Guarde este archivo en `src/main/docker/Dockerfile.multistage` ya que no está incluido en el inicio rápido de la puesta en marcha."
 
+#, fuzzy
 msgid "Sample Dockerfile for building with Gradle:"
-msgstr ""
+msgstr "Ejemplo de Dockerfile para construir con Gradle:"
 
+#, fuzzy
 msgid "If you are using Gradle in your project, you can use this sample Dockerfile.  Save it in `src/main/docker/Dockerfile.multistage`."
-msgstr ""
+msgstr "Si estás usando Gradle en tu proyecto, puedes usar este Dockerfile de ejemplo. Guárdalo en `src/main/docker/Dockerfile.multistage`."
 
+#, fuzzy
 msgid "And, finally, run it with:"
-msgstr ""
+msgstr "Y, por último, ejecutarlo con:"
 
+#, fuzzy
 msgid "If you need SSL support in your native executable, you can easily include the necessary libraries in your Docker image."
-msgstr ""
+msgstr "Si necesita soporte SSL en su ejecutable nativo, puede incluir fácilmente las bibliotecas necesarias en su imagen Docker."
 
+#, fuzzy
 msgid "Please see xref:native-and-ssl.adoc#working-with-containers[our Using SSL With Native Executables guide] for more information."
-msgstr ""
+msgstr "Para más información, consulte  link:native-and-ssl.html#working-with-containers[nuestra guía sobre el uso de SSL con ejecutables nativos]."
 
+#, fuzzy
 msgid "To use GraalVM CE instead of Mandrel, update the `FROM` clause to: `FROM quay.io/quarkus/ubi10-quarkus-graalvmce-builder-image:{graalvm-flavor} AS build`."
-msgstr ""
+msgstr "Para utilizar GraalVM CE en lugar de Mandrel, actualice la cláusula « `FROM` » de la siguiente manera: « `FROM quay.io/quarkus/ubi10-quarkus-graalvmce-builder-image:{graalvm-flavor} AS build` »."
 
+#, fuzzy
 msgid "Using a Distroless base image"
-msgstr ""
+msgstr "Utilización de una imagen base sin distorsión"
 
+#, fuzzy
 msgid ""
 "If you are looking for small container images, the https://github.com/GoogleContainerTools/distroless[distroless] approach reduces the size of the base layer.\n"
 "The idea behind _distroless_ is the usage of a single and minimal base image containing all the requirements, and sometimes even the application itself."
-msgstr ""
+msgstr "Si busca imágenes contenedoras pequeñas, el enfoque link:https://github.com/GoogleContainerTools/distroless[distroless] reduce el tamaño de la capa base. La idea que subyace a _distroless_ es la utilización de una única y mínima imagen base que contenga todos los requisitos y, en ocasiones, incluso la propia aplicación."
 
+#, fuzzy
 msgid ""
 "Quarkus provides a distroless base image that you can use in your `Dockerfile`.\n"
 "You only need to copy your application, and you are done:"
-msgstr ""
+msgstr "Quarkus proporciona una imagen base sin distribución que puede utilizar en su `Dockerfile` . Sólo tiene que copiar su aplicación y listo:"
 
+#, fuzzy
 msgid ""
 "Quarkus provides the `quay.io/quarkus/quarkus-distroless-image:2.0` image.\n"
 "It contains the required packages to run a native executable and is only **9Mb**.\n"
 "Just add your application on top of this image, and you will get a tiny container image."
-msgstr ""
+msgstr "Quarkus proporciona la imagen `quay.io/quarkus/quarkus-distroless-image:2.0` . Contiene los paquetes necesarios para ejecutar un ejecutable nativo y sólo ocupa *9 Mb* . Sólo tiene que añadir su aplicación sobre esta imagen y obtendrá una diminuta imagen contenedora."
 
+#, fuzzy
 msgid "Distroless images should not be used in production without rigorous testing."
-msgstr ""
+msgstr "Las imágenes sin distro no deben utilizarse en producción sin una prueba rigurosa."
 
+#, fuzzy
 msgid "Building fully static native executables"
-msgstr ""
+msgstr "Compilación de ejecutables nativos totalmente estáticos"
 
+#, fuzzy
 msgid ""
 "On Linux it's possible to package a native executable that doesn't depend on any system shared library.\n"
 "There are link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/guides/build-static-executables/#prerequisites-and-preparation[some system requirements] to be fulfilled and additional build arguments to be used along with the `native-image` invocation, a minimum is `-Dquarkus.native.additional-build-args=\"--static\",\"--libc=musl\"`."
-msgstr ""
+msgstr "En Linux es posible empaquetar un ejecutable nativo que no dependa de ninguna biblioteca compartida del sistema. Hay que cumplir link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/guides/build-static-executables/#prerequisites-and-preparation[algunos requisitos del sistema] y utilizar argumentos de compilación adicionales junto con la invocación `native-image` , un mínimo es `-Dquarkus.native.additional-build-args=\"--static\",\"--libc=musl\"` ."
 
+#, fuzzy
 msgid "Compiling fully static binaries is done by statically linking https://musl.libc.org/[musl] instead of `glibc` and should not be used in production without rigorous testing."
-msgstr ""
+msgstr "La compilación de binarios totalmente estáticos se realiza enlazando estáticamente  link:https://musl.libc.org/[musl] en lugar de `glibc` y no debería utilizarse en producción sin realizar pruebas rigurosas."
 
+#, fuzzy
 msgid "Building a container image from scratch"
-msgstr ""
+msgstr "Creación de una imagen de contenedor desde cero"
 
+#, fuzzy
 msgid "Building fully statically linked binaries enables the usage of a https://hub.docker.com/_/scratch[scratch image] containing solely the resulting native executable."
-msgstr ""
+msgstr "La construcción de binarios completamente enlazados estáticamente permite el uso de una  link:https://hub.docker.com/_/scratch[imagen de inicio] que contiene únicamente el ejecutable nativo resultante."
 
+#, fuzzy
 msgid "Sample multistage Dockerfile for building an image from `scratch`:"
-msgstr ""
+msgstr "Ejemplo de Dockerfile para construir con Gradle:"
 
+#, fuzzy
 msgid "Scratch images should not be used in production without rigorous testing."
-msgstr ""
+msgstr "Las imágenes sin distro no deben utilizarse en producción sin una prueba rigurosa."
 
+#, fuzzy
 msgid "Compressing native executables"
-msgstr ""
+msgstr "Compresión de ejecutables nativos"
 
+#, fuzzy
 msgid ""
 "Quarkus can compress the produced native executable using UPX.\n"
 "More details on xref:./upx.adoc[UPX Compression documentation]."
-msgstr ""
+msgstr "Quarkus puede comprimir el ejecutable nativo producido utilizando UPX. Más detalles en la xref:./upx.adoc[documentación de Compresión] UPX."
 
+#, fuzzy
 msgid "CI/CD and Build Pipeline Options"
-msgstr ""
+msgstr "Opciones de CI/CD y del proceso de compilación"
 
+#, fuzzy
 msgid "Separating Java and native image compilation"
-msgstr ""
+msgstr "Separación de la compilación de imágenes Java y nativas"
 
+#, fuzzy
 msgid ""
 "In certain circumstances, you may want to build the native image in a separate step.\n"
 "For example, in a CI/CD pipeline, you may want to have one step to generate the source that will be used for the native image generation and another step to use these sources to actually build the native executable.\n"
 "For this use case, you can set the additional flag `quarkus.native.sources-only=true`.\n"
 "This will execute the java compilation as if you had started native compilation (`-Dnative`), but stops before triggering the actual call to GraalVM's `native-image`."
-msgstr ""
+msgstr "En determinadas circunstancias, puede que desee construir la imagen nativa en un paso separado. Por ejemplo, en una canalización CI/CD, es posible que desee tener un paso para generar las fuentes que se utilizarán para la generación de la imagen nativa y otro paso para utilizar estas fuentes para construir realmente el ejecutable nativo. Para este caso de uso, puede establecer la bandera adicional `quarkus.native.sources-only=true` . Esto ejecutará la compilación java como si hubiera iniciado la compilación nativa ( `-Dnative` ), pero se detiene antes de desencadenar la llamada real a `native-image` de GraalVM."
 
+#, fuzzy
 msgid "After compilation has finished, you find the build artifact in `target/native-sources`:"
-msgstr ""
+msgstr "Una vez finalizada la compilación, encontrará el artefacto de compilación en `target/native-sources`:"
 
+#, fuzzy
 msgid ""
 "From the output above one can see that, in addition to the produced jar file and the associated lib directory, a text file named `native-image.args` was created.\n"
 "This file holds all parameters (including the name of the JAR to compile) to pass along to GraalVM's `native-image` command.\n"
 "Use `@native-image.args` to read this file so that arguments containing spaces are preserved.\n"
 "A text file named `graalvm.version` was also created and holds the GraalVM version that should be used.\n"
 "If you have GraalVM installed and it matches this version, you can start the native compilation by executing:"
-msgstr ""
+msgstr "En la salida anterior se puede observar que, además del archivo JAR generado y del directorio «lib» asociado, se ha creado un archivo de texto denominado `«native-image.args` ». Este archivo contiene todos los parámetros (incluido el nombre del JAR que se va a compilar) que se deben pasar al comando `«native-image»` de GraalVM. Utilice `@native-image.args` para leer este archivo, de modo que se conserven los argumentos que contengan espacios. También se ha creado un archivo de texto denominado `graalvm.version` que contiene la versión de GraalVM que debe utilizarse. Si tiene instalado GraalVM y coincide con esta versión, puede iniciar la compilación nativa ejecutando:"
 
+#, fuzzy
 msgid "The process for Gradle is analogous."
-msgstr ""
+msgstr "El proceso para Gradle es análogo."
 
+#, fuzzy
 msgid "Running the build process in a container is also possible:"
-msgstr ""
+msgstr "También es posible ejecutar el proceso de construcción en un contenedor:"
 
+#, fuzzy
 msgid "`-Dquarkus.native.container-build=true` will produce an additional text file named `native-builder.image` holding the docker image name to be used to build the native image."
-msgstr ""
+msgstr "`-Dquarkus.native.container-build=true` producirá un archivo de texto adicional llamado `native-builder.image` que contendrá el nombre de la imagen docker que se utilizará para construir la imagen nativa."
 
+#, fuzzy
 msgid "Mount the host's directory `target/native-image` to the container's `/work`. Thus, the generated binary will also be written to this directory."
-msgstr ""
+msgstr "Monte el directorio del host `target/native-image` en el contenedor `/work`. Así, el binario generado también se escribirá en este directorio."
 
+#, fuzzy
 msgid "Switch the working directory to `/work`, which we have mounted in <1>."
-msgstr ""
+msgstr "Cambia el directorio de trabajo a `/work`, que hemos montado en &lt;1&gt;."
 
+#, fuzzy
 msgid "Use the docker image from the file `native-builder.image`."
-msgstr ""
+msgstr "Utilice la imagen docker del archivo `native-builder.image`."
 
+#, fuzzy
 msgid "Call `native-image` with the content of file `native-image.args` as arguments. We also supply an additional argument to limit the process's maximum memory to 4 Gigabytes (this may vary depending on the project being built and the machine building it)."
-msgstr ""
+msgstr "Llama a `native-image` con el contenido del archivo `native-image.args` como argumentos. También suministramos un argumento adicional para limitar la memoria máxima del proceso a 4 gigabytes (esto puede variar dependiendo del proyecto que se construya y de la máquina que lo haga)."
 
+#, fuzzy
 msgid ""
 "If you are running on a Windows machine, please keep in mind that the binary was created within a Linux docker container.\n"
 "Hence, the binary will not be executable on the host Windows machine."
-msgstr ""
+msgstr "Si está ejecutando en una máquina Windows, tenga en cuenta que el binario se creó dentro de un contenedor docker Linux. Por lo tanto, el binario no será ejecutable en la máquina Windows anfitriona."
 
+#, fuzzy
 msgid "A high level overview of what the various steps of a CI/CD pipeline would look is the following:"
-msgstr ""
+msgstr "Una visión general de alto nivel de lo que serían los distintos pasos de un pipeline de CI/CD es la siguiente:"
 
+#, fuzzy
 msgid "Register the output of the step executing `./mvnw ...` command (i.e. directory `target/native-image`) as a build artifact,"
-msgstr ""
+msgstr "Registre la salida del paso que ejecuta el comando `./mvnw …​` (es decir, el directorio `target/native-image`) como un artefacto de construcción,"
 
+#, fuzzy
 msgid "Require this artifact in the step executing the `native-image ...` command, and"
-msgstr ""
+msgstr "Requerir este artefacto en el paso que ejecuta el comando `native-image …​`, y"
 
+#, fuzzy
 msgid "Register the output of the step executing the `native-image ...` command (i.e. files matching `target/*runner`) as build artifact."
-msgstr ""
+msgstr "Registrar la salida del paso que ejecuta el comando `native-image …​` (es decir, los archivos que coinciden con `target/*runner`) como artefacto de construcción."
 
+#, fuzzy
 msgid "The environment executing step `1` only needs Java and Maven (or Gradle) installed, while the environment executing step `3` only needs a GraalVM installation (including the `native-image` feature)."
-msgstr ""
+msgstr "El entorno que ejecuta el paso `1` sólo necesita tener instalado Java y Maven (o Gradle), mientras que el entorno que ejecuta el paso `3` sólo necesita una instalación de GraalVM (incluyendo la función `native-image` )."
 
+#, fuzzy
 msgid "Depending on what the final desired output of the CI/CD pipeline is, the generated binary might then be used to create a container image."
-msgstr ""
+msgstr "Dependiendo de cuál sea el resultado final deseado de la canalización CI/CD, el binario generado podría utilizarse para crear una imagen de contenedor."
 
+#, fuzzy
 msgid "Debugging native executables"
-msgstr ""
+msgstr "Depuración de ejecutables nativos"
 
+#, fuzzy
 msgid ""
 "Native executables can be debugged using tools such as `gdb`.\n"
 "For this to be possible native executables need to be generated with debug symbols."
-msgstr ""
+msgstr "Los ejecutables nativos pueden depurarse utilizando herramientas como `gdb` . Para que esto sea posible, los ejecutables nativos deben generarse con símbolos de depuración."
 
+#, fuzzy
 msgid ""
 "To generate debug symbols,\n"
 "add `-Dquarkus.native.debug.enabled=true` flag when generating the native executable.\n"
 "You will find the debug symbols for the native executable in a `.debug` file next to the native executable."
-msgstr ""
+msgstr "Para generar símbolos de depuración, añada la bandera `-Dquarkus.native.debug.enabled=true` al generar el ejecutable nativo. Encontrará los símbolos de depuración para el ejecutable nativo en un archivo `.debug` junto al ejecutable nativo."
 
+#, fuzzy
 msgid ""
 "The generation of the `.debug` file depends on `objcopy`.\n"
 "As a result, when using a local GraalVM installation on common Linux distributions, you will need to install the `binutils` package:"
-msgstr ""
+msgstr "La generación del archivo `.debug` depende de `objcopy` . Como resultado, cuando utilice una instalación local de GraalVM en distribuciones comunes de Linux, necesitará instalar el paquete `binutils` :"
 
+#, fuzzy
 msgid "When `objcopy` is not available, debug symbols are embedded in the executable."
-msgstr ""
+msgstr "Cuando `objcopy` no está disponible, los símbolos de depuración se incrustan en el ejecutable."
 
+#, fuzzy
 msgid ""
 "Aside from debug symbols,\n"
 "setting `-Dquarkus.native.debug.enabled=true` flag generates a cache of source files\n"
@@ -1821,182 +1903,234 @@ msgid ""
 "This source cache is useful for native debugging tools,\n"
 "to establish the link between the symbols and the matching source code.\n"
 "It provides a convenient way of making just the necessary sources available to the debugger/IDE when debugging a native executable."
-msgstr ""
+msgstr "Aparte de los símbolos de depuración, al establecer la bandera `-Dquarkus.native.debug.enabled=true` se genera una caché de archivos fuente para cualquier clase de tiempo de ejecución del JDK, clases de GraalVM y clases de aplicación resueltas durante la generación del ejecutable nativo. Esta caché de fuentes es útil para las herramientas de depuración nativas, para establecer el vínculo entre los símbolos y el código fuente correspondiente. Proporciona una forma conveniente de hacer que sólo las fuentes necesarias estén disponibles para el depurador/IDE cuando se depura un ejecutable nativo."
 
+#, fuzzy
 msgid ""
 "Sources for third party jar dependencies, including Quarkus source code,\n"
 "are not added to the source cache by default.\n"
 "To include those, make sure you invoke `mvn dependency:sources` first.\n"
 "This step is required in order to pull the sources for these dependencies,\n"
 "and get them included in the source cache."
-msgstr ""
+msgstr "Las fuentes de las dependencias jar de terceros, incluido el código fuente de Quarkus, no se añaden a la caché de fuentes por defecto. Para incluirlas, asegúrese de invocar primero `mvn dependency:sources` . Este paso es necesario para extraer las fuentes para estas dependencias, y conseguir que se incluyan en la caché de fuentes."
 
+#, fuzzy
 msgid "The source cache is located in the `target/sources` folder."
-msgstr ""
+msgstr "El caché de origen se encuentra en la carpeta `target/sources`."
 
+#, fuzzy
 msgid "If running `gdb` from a different directory than `target`, then the sources can be loaded by running:"
-msgstr ""
+msgstr "Si se ejecuta `gdb` desde un directorio diferente al de `target`, se pueden cargar las fuentes ejecutando:"
 
+#, fuzzy
 msgid "in the `gdb` prompt."
-msgstr ""
+msgstr "en la dirección `gdb`."
 
+#, fuzzy
 msgid "Or start `gdb` with:"
-msgstr ""
+msgstr "O empezar con `gdb`:"
 
+#, fuzzy
 msgid "e.g.,"
-msgstr ""
+msgstr "Por ejemplo,"
 
+#, fuzzy
 msgid "For more in-depth debugging and inspection techniques, see the <<inspecting-and-debugging>> section above."
-msgstr ""
+msgstr "Para conocer técnicas más detalladas de depuración e inspección, consulte la sección « <<inspecting-and-debugging>> » más arriba."
 
+#, fuzzy
 msgid "Monitoring Options"
-msgstr ""
+msgstr "Opciones de supervisión"
 
+#, fuzzy
 msgid ""
 "Monitoring options such as JDK flight recorder, jvmstat, heap dumps, NMT (starting with Mandrel 24.1 for JDK 23), and remote JMX\n"
 "can be added to the native executable build. Simply supply a comma separated list of the monitoring options you wish to\n"
 "include at build time."
-msgstr ""
+msgstr "Opciones de monitorización como el registrador de vuelo JDK, jvmstat, volcados de heap, NMT (a partir de Mandrel 24.1 para JDK 23) y JMX remoto pueden añadirse a la compilación del ejecutable nativo. Simplemente proporcione una lista separada por comas de las opciones de monitorización que desea incluir en tiempo de compilación."
 
+#, fuzzy
 msgid "Monitoring Option"
-msgstr ""
+msgstr "Opción de supervisión"
 
 msgid "Description"
 msgstr "Descripción"
 
+#, fuzzy
 msgid "Availability As Of"
-msgstr ""
+msgstr "Disponibilidad a partir de"
 
+#, fuzzy
 msgid "jcmd"
-msgstr ""
+msgstr "jcmd"
 
+#, fuzzy
 msgid "Include JCMD support"
-msgstr ""
+msgstr "Incluir el apoyo del JCMD"
 
+#, fuzzy
 msgid "GraalVM CE for JDK 24 Mandrel 24.2"
-msgstr ""
+msgstr "GraalVM CE para JDK 24 Mandril 24.2"
 
+#, fuzzy
 msgid "jfr"
-msgstr ""
+msgstr "jfr"
 
+#, fuzzy
 msgid "Include JDK Flight Recorder support"
-msgstr ""
+msgstr "Incluye soporte para JDK Flight Recorder"
 
+#, fuzzy
 msgid "GraalVM CE 21.3 Mandrel 21.3"
-msgstr ""
+msgstr "GraalVM CE 21.3 Mandril 21.3"
 
+#, fuzzy
 msgid "jvmstat"
-msgstr ""
+msgstr "jvmstat"
 
+#, fuzzy
 msgid "Adds jvmstat support"
-msgstr ""
+msgstr "Añade compatibilidad con jvmstat"
 
+#, fuzzy
 msgid "GraalVM 22.3, GraalVM CE 17.0.7 Mandrel 22.3 Mandrel 23.0 (17.0.7)"
-msgstr ""
+msgstr "GraalVM 22.3, GraalVM CE 17.0.7 Mandril 22.3 Mandril 23.0 (17.0.7)"
 
+#, fuzzy
 msgid "heapdump"
-msgstr ""
+msgstr "heapdump"
 
+#, fuzzy
 msgid "Adds support for generating heap dumps"
-msgstr ""
+msgstr "Añade soporte para generar volcados de heap"
 
+#, fuzzy
 msgid "jmxclient"
-msgstr ""
+msgstr "jmxclient"
 
+#, fuzzy
 msgid "Adds support for connections to JMX servers."
-msgstr ""
+msgstr "Añade soporte para conexiones a servidores JMX."
 
+#, fuzzy
 msgid "GraalVM for JDK 17/20 Mandrel 23.0"
-msgstr ""
+msgstr "GraalVM para JDK 17/20 Mandrel 23.0"
 
+#, fuzzy
 msgid "jmxserver"
-msgstr ""
+msgstr "jmxserver"
 
+#, fuzzy
 msgid "Adds support for accepting connections from JMX clients."
-msgstr ""
+msgstr "Añade soporte para aceptar conexiones de clientes JMX."
 
+#, fuzzy
 msgid "GraalVM for JDK 17/20 Mandrel 23.0 (17.0.7)"
-msgstr ""
+msgstr "GraalVM para JDK 17/20 Mandrel 23.0"
 
+#, fuzzy
 msgid "nmt"
-msgstr ""
+msgstr "nmt"
 
+#, fuzzy
 msgid "Adds support for native memory tracking."
-msgstr ""
+msgstr "Añade soporte para el rastreo de memoria nativa."
 
+#, fuzzy
 msgid "GraalVM for JDK 23 Mandrel 24.1"
-msgstr ""
+msgstr "GraalVM para JDK 23 Mandril 24.1"
 
+#, fuzzy
 msgid "threaddump"
-msgstr ""
+msgstr "threaddump"
 
+#, fuzzy
 msgid "Adds support for dumping thread stacks on SIGQUIT/SIGBREAK."
-msgstr ""
+msgstr "Añade soporte para volcar pilas de hilos en SIGQUIT/SIGBREAK."
 
+#, fuzzy
 msgid "GraalVM for JDK 22 Mandrel 24.0"
-msgstr ""
+msgstr "GraalVM para JDK 22 Mandrel 24.0"
 
+#, fuzzy
 msgid "none"
-msgstr ""
+msgstr "ninguno"
 
+#, fuzzy
 msgid "Disables support for all monitoring options that would be enabled by default in Quarkus"
-msgstr ""
+msgstr "Desactiva el soporte para todas las opciones de monitorización que estarían activadas por defecto en Quarkus"
 
+#, fuzzy
 msgid "Pseudo option used by Quarkus"
-msgstr ""
+msgstr "Pseudo opción utilizada por Quarkus"
 
+#, fuzzy
 msgid "all"
-msgstr ""
+msgstr "todos"
 
+#, fuzzy
 msgid "Adds all monitoring options."
-msgstr ""
+msgstr "Añade todas las opciones de supervisión."
 
+#, fuzzy
 msgid "Native Image Bundles"
-msgstr ""
+msgstr "Paquetes de imágenes nativas"
 
+#, fuzzy
 msgid ""
 "A native image bundle containing everything required to build a native image can be generated.\n"
 "This is useful to inspect the build inputs and configuration."
-msgstr ""
+msgstr "Se puede generar un paquete de imágenes nativas que contenga todo lo necesario para construir una imagen nativa. Esto es útil para inspeccionar las entradas de compilación y la configuración."
 
+#, fuzzy
 msgid "The generation of the bundle can be activated by setting any of the following parameters:"
-msgstr ""
+msgstr "La generación del fardo puede activarse ajustando cualquiera de los siguientes parámetros:"
 
+#, fuzzy
 msgid "Parameter"
-msgstr ""
+msgstr "Parámetro"
 
 msgid "Default"
 msgstr "Por defecto"
 
+#, fuzzy
 msgid "quarkus.native.bundle.enabled"
-msgstr ""
+msgstr "quarkus.native.bundle.enabled"
 
+#, fuzzy
 msgid "Enables the native-image bundle generation"
-msgstr ""
+msgstr "Habilita la generación de paquetes de imágenes nativas"
 
 msgid "`false`"
 msgstr "`false`"
 
+#, fuzzy
 msgid "quarkus.native.bundle.dry-run"
-msgstr ""
+msgstr "quarkus.nativo.bundle.dry-run"
 
+#, fuzzy
 msgid "Generates the bundle without building the native executable"
-msgstr ""
+msgstr "Genera el paquete sin construir el ejecutable nativo"
 
+#, fuzzy
 msgid "quarkus.native.bundle.name"
-msgstr ""
+msgstr "quarkus.native.bundle.name"
 
+#, fuzzy
 msgid "Sets the name of the bundle"
-msgstr ""
+msgstr "Establece el nombre del paquete"
 
+#, fuzzy
 msgid "To use this feature, run:"
-msgstr ""
+msgstr "Para utilizar esta función, ejecútela:"
 
+#, fuzzy
 msgid "This command will generate all the files and configuration needed for the native image build in `target/{project.name}-{project.version}-runner.nib`."
-msgstr ""
+msgstr "Este comando generará todos los archivos y la configuración necesarios para la construcción de la imagen nativa en `target/{project.name}-{project.version}-runner.nib` ."
 
+#, fuzzy
 msgid "More details on the GraalVM native-image bundle are available in the link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/overview/Bundles[GraalVM documentation]."
-msgstr ""
+msgstr "Encontrará más detalles sobre el paquete de imágenes nativas de link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/overview/Bundles[GraalVM] en link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/overview/Bundles[la documentación de GraalVM] ."
 
 #, fuzzy
 msgid "Frequently Asked Questions"
@@ -2292,14 +2426,16 @@ msgstr "Consulte la xref:gc-logging[sección Registro GC de la gestión de memor
 msgid "Can I get a thread dump of a native executable?"
 msgstr "¿Puedo obtener un volcado de hilos de un ejecutable nativo?"
 
+#, fuzzy
 msgid ""
 "Yes, Quarkus enables GraalVM's built-in thread dump support by default.\n"
 "A thread dump is printed when the native executable receives `SIGQUIT` (or `SIGBREAK` on Windows).\n"
 "You may use `kill -SIGQUIT <pid>` to trigger a thread dump."
-msgstr ""
+msgstr "Sí, Quarkus habilita de forma predeterminada la compatibilidad integrada de GraalVM con los volcados de subprocesos. Se genera un volcado de subprocesos cuando el ejecutable nativo recibe `la señal SIGQUIT` (o `SIGBREAK` en Windows). Puede utilizar `el comando «kill -SIGQUIT <pid>»` para provocar un volcado de subprocesos."
 
+#, fuzzy
 msgid "Setting `quarkus.native.monitoring=none` disables this support."
-msgstr ""
+msgstr "Al establecer `quarkus.native.monitoring=none` se desactiva esta compatibilidad."
 
 #, fuzzy
 msgid "Can I get a heap dump of a native executable? e.g. if it runs out of memory"

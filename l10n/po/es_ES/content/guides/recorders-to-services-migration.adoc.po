@@ -9,248 +9,337 @@ msgstr ""
 msgid "Migrating extensions from recorders to services"
 msgstr ""
 
+#, fuzzy
 msgid "This guide describes how to migrate Quarkus extensions from the legacy `@Record`/`@Recorder` pattern to the modern `ServiceRegistrar` service system."
-msgstr ""
+msgstr "En esta guía se describe cómo migrar las extensiones de Quarkus del patrón heredado `@Record/@Recorder` al sistema de servicios moderno `ServiceRegistrar` ."
 
+#, fuzzy
 msgid "The `ServiceRegistrar` service system replaces `@Recorder` with a typed service model. Services declare dependencies explicitly and execute in dependency order, not build step order. The system is designed for incremental migration — converted and unconverted extensions may coexist."
-msgstr ""
+msgstr "El sistema de servicios `ServiceRegistrar` sustituye `@Recorder` por un modelo de servicios tipado. Los servicios declaran sus dependencias de forma explícita y se ejecutan siguiendo el orden de las dependencias, no el orden de los pasos de compilación. El sistema está diseñado para una migración incremental, por lo que pueden coexistir extensiones convertidas y no convertidas."
 
+#, fuzzy
 msgid "Architectural Differences"
-msgstr ""
+msgstr "Diferencias arquitectónicas"
 
+#, fuzzy
 msgid "Explicit Dependencies Only"
-msgstr ""
+msgstr "Solo dependencias explícitas"
 
+#, fuzzy
 msgid "Services get **no** implicit ordering from the build step graph. All ordering comes from `require()`, `after()`, `before()`, or `afterBuildItem()`."
-msgstr ""
+msgstr "Los servicios *no* reciben *ningún* orden implícito a partir del gráfico de pasos de compilación. Todo el orden proviene de ``require()`` , ``after()` `, ``before()` ` o ``afterBuildItem()` `."
 
+#, fuzzy
 msgid "Services are Independent from Recorders in the Same Step"
-msgstr ""
+msgstr "Los servicios son independientes de los registradores en la misma etapa"
 
+#, fuzzy
 msgid "Even if a build step method contains both a `@Record` call and a `ServiceRegistrar` call, the service and recorder are separate nodes in the build execution plan with no implicit ordering between them."
-msgstr ""
+msgstr "Aunque un método de un paso de compilación contenga tanto una llamada `a @Record` como una llamada `a ServiceRegistrar` , el servicio y el registrador son nodos independientes en el plan de ejecución de la compilación, sin que exista un orden implícito entre ellos."
 
+#, fuzzy
 msgid "Values Flow Through the Dependency Graph"
-msgstr ""
+msgstr "Los valores circulan a través del gráfico de dependencias"
 
+#, fuzzy
 msgid "Service values are passed from producer to consumer via indexed dependency access on `ServiceNode`, not through the `StartupContext` maps (except when using recorder proxy bridges)."
-msgstr ""
+msgstr "Los valores de los servicios se transmiten del productor al consumidor mediante el acceso a las dependencias indexadas en `ServiceNode` , y no a través de los mapas `de StartupContext` (excepto cuando se utilizan puentes de proxy de grabación)."
 
 msgid "Prerequisites"
 msgstr "Requisitos previos"
 
+#, fuzzy
 msgid "Before converting, verify that all runtime dependencies of your recorder are available as services:"
-msgstr ""
+msgstr "Antes de realizar la conversión, compruebe que todas las dependencias de tiempo de ejecución de su grabador estén disponibles como servicios:"
 
+#, fuzzy
 msgid "Dependency Type"
-msgstr ""
+msgstr "Tipo de dependencia"
 
+#, fuzzy
 msgid "Availability"
-msgstr ""
+msgstr "Disponibilidad"
 
+#, fuzzy
 msgid "`ArcContainer`"
-msgstr ""
+msgstr "`ArcContainer`"
 
+#, fuzzy
 msgid "Service in `ArcProcessor#initializeContainer`"
-msgstr ""
+msgstr "Servicio en `ArcProcessor#initializeContainer`"
 
+#, fuzzy
 msgid "`BeanContainer`"
-msgstr ""
+msgstr "`BeanContainer`"
 
+#, fuzzy
 msgid "Service in `ArcProcessor#createBeanContainer`"
-msgstr ""
+msgstr "Servicio en `ArcProcessor#createBeanContainer`"
 
+#, fuzzy
 msgid "`ScheduledExecutorService`"
-msgstr ""
+msgstr "`ScheduledExecutorService`"
 
+#, fuzzy
 msgid "Aliased by `ThreadPoolSetup`"
-msgstr ""
+msgstr "Alias creado por `ThreadPoolSetup`"
 
+#, fuzzy
 msgid "`@ConfigMapping` (`RUN_TIME`)"
-msgstr ""
+msgstr "`@ConfigMapping` ( `RUN_TIME` )"
 
+#, fuzzy
 msgid "Auto-registered by `ConfigServiceRegistrationStep`"
-msgstr ""
+msgstr "Registrado automáticamente por `ConfigServiceRegistrationStep`"
 
+#, fuzzy
 msgid "`@ConfigMapping` (`BUILD_AND_RUN_TIME_FIXED`)"
-msgstr ""
+msgstr "`@ConfigMapping` ( `BUILD_AND_RUN_TIME_FIXED` )"
 
+#, fuzzy
 msgid "Auto-registered as static-init"
-msgstr ""
+msgstr "Registrado automáticamente como «static-init»"
 
+#, fuzzy
 msgid "`@ConfigMapping` (`BUILD_TIME`)"
-msgstr ""
+msgstr "`@ConfigMapping` ( `BUILD_TIME` )"
 
+#, fuzzy
 msgid "**Cannot be a service** — extract values into local variables first"
-msgstr ""
+msgstr "*No puede ser un servicio* : extraiga primero los valores a variables locales"
 
+#, fuzzy
 msgid "If other runtime objects are needed, search the codebase for `aliasRecorderValue` or `forService` to see if they are published as services."
-msgstr ""
+msgstr "Si se necesitan otros objetos de tiempo de ejecución, busque en el código fuente `«aliasRecorderValue»` o `«forService»` para comprobar si se han publicado como servicios."
 
+#, fuzzy
 msgid "Step-by-Step Conversion"
-msgstr ""
+msgstr "Conversión paso a paso"
 
+#, fuzzy
 msgid "1. Analyze the Recorder"
 msgstr ""
+"\n"
+" Analice el grabador"
 
+#, fuzzy
 msgid "For each `@Recorder` method, determine:"
-msgstr ""
+msgstr "Para cada método `@Recorder` , determine:"
 
+#, fuzzy
 msgid "**Return type**: becomes the service type. `RuntimeValue<X>` unwraps to `X`. `void` becomes `Void.class` (using `reg.forService(String name)`)."
-msgstr ""
+msgstr "*Tipo de retorno* : pasa a ser el tipo del servicio. `RuntimeValue<X>` se desenvuelve a `X` . `void` pasa a ser `Void.class` (utilizando `reg.forService(String name)` )."
 
+#, fuzzy
 msgid "**Parameters**: `RuntimeValue<X>` parameters become `.require(X.class)`. Simple values (String, int, boolean, enum) can be captured by the lambda. Immutable collections (`List.of()`, `Set.of()`) can be captured."
-msgstr ""
+msgstr "*Parámetros* : Los parámetros de tipo ` `RuntimeValue<X>`` se convierten en ``.require(X.class)`` . La lambda puede capturar valores simples (String, int, boolean, enum). También puede capturar colecciones inmutables ( `List.of()` , `Set.of()` )."
 
+#, fuzzy
 msgid "**Instance fields**: configuration `RuntimeValue`s injected via a constructor should be resolved via `.require(ConfigType.class)`."
-msgstr ""
+msgstr "*Campos de instancia* : `los valores en tiempo de ejecución (RuntimeValue)` de configuración `inyectados a través de un constructor deben resolverse mediante `.require(ConfigType.class).``"
 
+#, fuzzy
 msgid "**Trivial methods**: can be inlined directly into the lambda."
-msgstr ""
+msgstr "*Métodos sencillos* : pueden integrarse directamente en la función lambda."
 
+#, fuzzy
 msgid "2. Convert the Recorder Class"
 msgstr ""
+"\n"
+" Convierta la clase «Recorder»"
 
+#, fuzzy
 msgid "**Trivial methods**: delete them and inline their logic into the lambda."
-msgstr ""
+msgstr "*Métodos triviales* : elimínelos e incorpore su lógica directamente en la función lambda."
 
+#, fuzzy
 msgid "**Complex methods**: remove the `@Recorder` annotation, make methods `static`, and unwrap `RuntimeValue` parameters and return types."
-msgstr ""
+msgstr "*Métodos complejos* : elimine la anotación `@Recorder` , convierta los métodos `en estáticos` y desembale los parámetros y tipos de retorno `de RuntimeValue` ."
 
+#, fuzzy
 msgid "If all methods are converted, delete the recorder class. Otherwise, keep `@Recorder` only for remaining legacy methods."
-msgstr ""
+msgstr "Si se han convertido todos los métodos, elimine la clase «recorder». De lo contrario, mantenga `@Recorder` únicamente para los métodos heredados restantes."
 
+#, fuzzy
 msgid "3. Convert the Build Step"
 msgstr ""
+"\n"
+" Convierta el paso de compilación"
 
+#, fuzzy
 msgid "Before:"
-msgstr ""
+msgstr "Antes:"
 
+#, fuzzy
 msgid "After:"
-msgstr ""
+msgstr "Después:"
 
+#, fuzzy
 msgid "4. Declare Dependencies Explicitly"
 msgstr ""
+"\n"
+" Declare las dependencias de forma explícita"
 
+#, fuzzy
 msgid "Every dependency must be explicit. There is no implicit ordering from the build step graph."
-msgstr ""
+msgstr "Todas las dependencias deben ser explícitas. No existe ningún orden implícito derivado del gráfico de pasos de compilación."
 
+#, fuzzy
 msgid "Old Recorder Pattern"
-msgstr ""
+msgstr "Modelo antiguo de flauta dulce"
 
+#, fuzzy
 msgid "New Service Pattern"
-msgstr ""
+msgstr "Nuevo modelo de servicio"
 
+#, fuzzy
 msgid "`recorder.method(beanContainer.getValue())`"
-msgstr ""
+msgstr "`recorder.method(beanContainer.getValue())`"
 
+#, fuzzy
 msgid "`.require(BeanContainer.class)`"
-msgstr ""
+msgstr "`.require(BeanContainer.class)`"
 
+#, fuzzy
 msgid "`recorder.method(someRuntimeValue)`"
-msgstr ""
+msgstr "`recorder.method(algún valor de tiempo de ejecución)`"
 
+#, fuzzy
 msgid "`.require(SomeType.class)`"
-msgstr ""
+msgstr "`.require(SomeType.class)`"
 
+#, fuzzy
 msgid "`recorder.method(config.maxSize())`"
-msgstr ""
+msgstr "`recorder.method(config.maxSize())`"
 
+#, fuzzy
 msgid "Capture `int maxSize = config.maxSize()` before the lambda"
-msgstr ""
+msgstr "Defina una variable `de tipo int con el nombre «maxSize» y el valor de «config.maxSize()»` antes de la función lambda"
 
+#, fuzzy
 msgid "`@Consume(SyntheticBeansRuntimeInitBuildItem.class)` on step"
-msgstr ""
+msgstr "`@Consume(SyntheticBeansRuntimeInitBuildItem.class)` en el paso"
 
+#, fuzzy
 msgid "`.afterBuildItem(SyntheticBeansRuntimeInitBuildItem.class)` on service"
-msgstr ""
+msgstr "`.afterBuildItem(SyntheticBeansRuntimeInitBuildItem.class)` en el servicio"
 
+#, fuzzy
 msgid "Bridging to Build Step Ordering (<code>afterBuildItem()</code>)"
-msgstr ""
+msgstr "Conexión para establecer el orden de los pasos (<code>afterBuildItem()</code>)"
 
+#, fuzzy
 msgid "When a service depends on state produced by a legacy recorder (e.g., synthetic beans must be initialized), declare the dependency via `afterBuildItem()`:"
-msgstr ""
+msgstr "Cuando un servicio dependa del estado generado por un registrador heredado (por ejemplo, cuando sea necesario inicializar «beans» sintéticos), declare dicha dependencia mediante `afterBuildItem()` :"
 
+#, fuzzy
 msgid "This resolves the producing step's nodes and creates ordering edges."
-msgstr ""
+msgstr "Esto resuelve los nodos de la etapa de producción y crea aristas de ordenación."
 
+#, fuzzy
 msgid "Cross-Phase Dependencies"
-msgstr ""
+msgstr "Dependencias entre fases"
 
+#, fuzzy
 msgid "Runtime services can `require()` static-init services. The framework automatically creates a `CROSS_PHASE_PROXY` node that reads the value from the `serviceValues` map."
-msgstr ""
+msgstr "Los servicios en tiempo de ejecución pueden `utilizar` la función ``require()` ` para iniciar servicios de forma estática. El marco de trabajo crea automáticamente un nodo ` `CROSS_PHASE_PROXY` ` que lee el valor del mapa ` `serviceValues` `."
 
+#, fuzzy
 msgid "Coexistence and Bridge APIs"
-msgstr ""
+msgstr "API de coexistencia y de puente"
 
+#, fuzzy
 msgid "During the transitional period, the `ServiceRegistrar` provides bridge APIs to allow incremental migration of extensions."
-msgstr ""
+msgstr "Durante el período de transición, `ServiceRegistrar` proporciona interfaces de programación de aplicaciones (API) puente para permitir la migración gradual de las extensiones."
 
+#, fuzzy
 msgid "Recorder-to-Service Bridge"
-msgstr ""
+msgstr "Puente entre el registrador y el servicio"
 
+#, fuzzy
 msgid "If you have a value produced by a legacy recorder that a new service needs to depend on, register it using `aliasRecorderValue`:"
-msgstr ""
+msgstr "Si dispone de un valor generado por un registrador heredado del que depende un nuevo servicio, regístrelo mediante `aliasRecorderValue` :"
 
+#, fuzzy
 msgid "Downstream services can now simply use `.require(MyLegacyValue.class)`."
-msgstr ""
+msgstr "Los servicios posteriores ya pueden utilizar simplemente `.require(MyLegacyValue.class)` ."
 
+#, fuzzy
 msgid "Service-to-Recorder Bridge"
-msgstr ""
+msgstr "Puente entre el servicio y el registrador"
 
+#, fuzzy
 msgid "If an unconverted legacy recorder or an existing build item consumes a value that is now produced by a service, use the service-to-recorder bridge methods:"
-msgstr ""
+msgstr "Si un registrador heredado no convertido o un elemento de compilación existente consume un valor que ahora genera un servicio, utilice los métodos de puente entre el servicio y el registrador:"
 
+#, fuzzy
 msgid "**`serviceAsRuntimeValue`**: Produces a `RuntimeValue<T>` proxy for a runtime service."
-msgstr ""
+msgstr "*serviceAsRuntimeValue* : Genera un proxy de tipo `RuntimeValue<T>` para un servicio en tiempo de ejecución."
 
+#, fuzzy
 msgid "**`staticInitServiceAsRuntimeValue`**: Produces a `RuntimeValue<T>` proxy for a static-init service."
-msgstr ""
+msgstr "*staticInitServiceAsRuntimeValue* : Genera un proxy de tipo `RuntimeValue<T>` para un servicio de inicialización estática."
 
+#, fuzzy
 msgid "**`getRecorderProxy`**: Produces a bare `T` proxy (for proxyable interfaces/classes)."
-msgstr ""
+msgstr "*getRecorderProxy* : Genera un proxy `T` básico (para interfaces y clases que admiten proxy)."
 
+#, fuzzy
 msgid "Updating Downstream Consumers"
-msgstr ""
+msgstr "Actualización de los consumidores posteriores"
 
+#, fuzzy
 msgid "After converting a recorder to a service, search for other extensions that use `afterBuildItem()` referencing build items your old recorder produced. Those consumers can now migrate from `afterBuildItem()` to `require()` or `after()` on your new service directly, removing one more link in the legacy bridge chain."
-msgstr ""
+msgstr "Una vez que haya convertido un «recorder» en un servicio, busque otras extensiones que utilicen ``afterBuildItem()`` y hagan referencia a elementos de compilación generados por su antiguo «recorder». Dichos usuarios pueden migrar ahora directamente de ``afterBuildItem()`` a ``require()`` o ``after()`` en su nuevo servicio, eliminando así un eslabón más de la cadena de conexión heredada."
 
+#, fuzzy
 msgid "Common Conversion Pitfalls"
-msgstr ""
+msgstr "Errores habituales en la conversión"
 
+#, fuzzy
 msgid "Global Mutable State"
-msgstr ""
+msgstr "Estado global modificable"
 
+#, fuzzy
 msgid "Recorders ran sequentially, so global mutable state (static maps, shared lists, singletons populated during startup) was incidentally safe. Services run concurrently — any global state that survives conversion must be made thread-safe. Prefer eliminating it entirely: the dependency graph carries values directly, so each entry becomes a named service and each lookup becomes `require()` or `request()`."
-msgstr ""
+msgstr "Los registradores se ejecutaban de forma secuencial, por lo que el estado global mutable (mapas estáticos, listas compartidas, singletons rellenados durante el inicio) resultaba seguro de forma incidental. Los servicios se ejecutan de forma concurrente: cualquier estado global que sobreviva a la conversión debe hacerse seguro para subprocesos. Es preferible eliminarlo por completo: el grafo de dependencias transporta los valores directamente, por lo que cada entrada se convierte en un servicio con nombre y cada consulta se convierte en `require()` o `request()` ."
 
+#, fuzzy
 msgid "ClassLoader &amp; Thread Context ClassLoader (TCCL)"
-msgstr ""
+msgstr "ClassLoader y Thread Context ClassLoader (TCCL)"
 
+#, fuzzy
 msgid "A wrong TCCL surfaces as `ServiceLoader` \"not a subtype\" errors or dev-mode failures. Threads created during startup inherit the creating thread's TCCL — a long-lived thread that captures the per-app runtime CL leaks the `QuarkusClassLoader` across restarts. Clean up threads or `ThreadLocal`s your service owns in `onStop()`; never rely on a global \"reset all TCCLs\" sweep."
-msgstr ""
+msgstr "Un TCCL incorrecto se manifiesta en forma de errores `de ServiceLoader` del tipo «no es un subtipo» o fallos en el modo de desarrollo. Los hilos creados durante el inicio heredan el TCCL del hilo creador —un hilo de larga duración que captura las fugas de CL en tiempo de ejecución propias de cada aplicación— y el `QuarkusClassLoader` se mantiene entre reinicios. Limpie los hilos o `los ThreadLocal que posea su servicio en `onStop()` ; nunca confíe en una limpieza global del tipo «restablecer todos los TCCL»."
 
+#, fuzzy
 msgid "Concrete Class Proxying"
-msgstr ""
+msgstr "Proxies de clases concretas"
 
+#, fuzzy
 msgid "`staticInitServiceAsRecorderValue(ConcreteClass.class)` fails if the class has a non-trivial constructor. Use `staticInitServiceAsRuntimeValue()` instead — `RuntimeValue` is always proxyable."
-msgstr ""
+msgstr "`staticInitServiceAsRecorderValue(ConcreteClass.class)` falla si la clase tiene un constructor no trivial. Utilice en su lugar `staticInitServiceAsRuntimeValue()` : `RuntimeValue` siempre es proxyable."
 
+#, fuzzy
 msgid "Package-Private Visibility"
-msgstr ""
+msgstr "Visibilidad «privada del paquete»"
 
+#, fuzzy
 msgid "Lambda bytecode runs at runtime but references runtime classes directly. Package-private classes become inaccessible from the generated consolidated class. Ensure any classes referenced within the lambda are `public`, or move them to a `.impl` subpackage and make them public."
-msgstr ""
+msgstr "El código byte de lambda se ejecuta en tiempo de ejecución, pero hace referencia directa a clases de tiempo de ejecución. No se puede acceder a las clases privadas del paquete desde la clase consolidada generada. Asegúrese de que todas las clases a las que se hace referencia dentro de la lambda sean `públicas` , o bien trasládelas a un subpaquete `.impl` y conviértalas en públicas."
 
+#, fuzzy
 msgid "Never Reference Deployment Classes inside Service Lambdas"
-msgstr ""
+msgstr "Nunca haga referencia a clases de implementación dentro de las lambda de servicio"
 
+#, fuzzy
 msgid "Service lambda bodies execute at **runtime** — deployment classes are absent from the runtime classpath. Anonymous inner classes inside instance-method lambdas silently capture `this` (the processor), causing `TransliterationException`. Moving the instantiation to a `private static` helper in the processor avoids the capture but still references a deployment class, causing `NoClassDefFoundError`. Place all helper methods and factories in **runtime** module classes."
-msgstr ""
+msgstr "Los cuerpos de las lambdas de servicio se ejecutan en *tiempo de ejecución* ; las clases de implementación no están presentes en la ruta de clases de tiempo de ejecución. Las clases internas anónimas dentro de las lambdas de métodos de instancia capturan `esto` (el procesador) de forma silenciosa, lo que provoca `una excepción `TransliterationException`` . Trasladar la instanciación a un ayudante `estático privado` en el procesador evita la captura, pero sigue haciendo referencia a una clase de implementación, lo que provoca `un error «NoClassDefFoundError` ». Coloque todos los métodos auxiliares y las fábricas en clases de módulos *de tiempo de ejecución* ."
 
+#, fuzzy
 msgid "Teardown-Ordering Parity"
-msgstr ""
+msgstr "Paridad en el orden de desmontaje"
 
+#, fuzzy
 msgid "Start ordering is explicit — but so is **stop ordering**, and that is the easy thing to lose. The recorder model gave cleanup incidental ordering from build-step order; a converted service's `onStop` runs only in reverse dependency order. If a cleanup implicitly depended on running before/after another, declare it with `before()` or `after()`. Lost teardown ordering surfaces as unrelated downstream symptoms — verify shutdown explicitly."
-msgstr ""
+msgstr "El orden de inicio es explícito, pero también lo es *el orden de finalización* , y eso es lo que se tiende a pasar por alto con mayor facilidad. El modelo de grabadora proporcionaba un orden de limpieza derivado del orden de los pasos de compilación; `el método `onStop`` de un servicio convertido se ejecuta únicamente en orden inverso de las dependencias. Si una limpieza depende implícitamente de ejecutarse antes o después de otra, declárela con ``before()`` o ``after()`` . La pérdida del orden de desmontaje se manifiesta como síntomas posteriores aparentemente inconexos: verifique el apagado de forma explícita."

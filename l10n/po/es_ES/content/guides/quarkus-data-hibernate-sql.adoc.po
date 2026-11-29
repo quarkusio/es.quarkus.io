@@ -6,208 +6,260 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: roq-plugin-l10n-adoc\n"
 
+#, fuzzy
 msgid "Native SQL queries with Quarkus Data"
-msgstr ""
+msgstr "Consultas SQL nativas con Quarkus Data"
 
+#, fuzzy
 msgid "This technology is considered {extension-status}."
-msgstr ""
+msgstr "Esta tecnología se considera {extensión-estado}."
 
+#, fuzzy
 msgid ""
 "In _experimental_ mode, early feedback is requested to mature the idea.\n"
 "There is no guarantee of stability nor long term presence in the platform until the solution matures.\n"
 "Feedback is welcome on our https://groups.google.com/d/forum/quarkus-dev[mailing list] or as issues in our https://github.com/quarkusio/quarkus/issues[GitHub issue tracker]."
-msgstr ""
+msgstr "En el modo _experimental_ , se solicitan los primeros comentarios para madurar la idea. No hay garantía de estabilidad ni de presencia a largo plazo en la plataforma hasta que la solución madure. Los comentarios son bienvenidos en nuestra link:https://groups.google.com/d/forum/quarkus-dev[lista de correo] o como cuestiones en nuestro link:https://github.com/quarkusio/quarkus/issues[rastreador de problemas de GitHub] ."
 
+#, fuzzy
 msgid "For a full list of possible statuses, check our https://quarkus.io/faq/#what-are-the-extension-statuses[FAQ entry]."
-msgstr ""
+msgstr "Para obtener una lista completa de posibles estados, consulte nuestra  link:https://quarkus.io/faq/#what-are-the-extension-statuses[entrada de preguntas frecuentes]."
 
+#, fuzzy
 msgid ""
 "Sometimes you need full control over the SQL sent to the database, or need to use database-specific SQL syntax that is not portable across databases.\n"
 "This guide shows you how to write native SQL queries in Quarkus using `@NativeQuery` annotations and Java records, with compile-time generated implementations.\n"
 "The examples work directly with query results and do not require entity classes."
-msgstr ""
+msgstr "En ocasiones, es necesario tener un control total sobre el código SQL que se envía a la base de datos, o bien utilizar una sintaxis SQL específica de una base de datos que no sea compatible con otras bases de datos. Esta guía le muestra cómo escribir consultas SQL nativas en Quarkus utilizando las anotaciones `@NativeQuery` y los registros de Java, con implementaciones generadas en tiempo de compilación. Los ejemplos trabajan directamente con los resultados de las consultas y no requieren clases de entidad."
 
+#, fuzzy
 msgid ""
 "You can also use native SQL with mapped entities.\n"
 "See the xref:quarkus-data-hibernate.adoc#repositories[Quarkus Data Hibernate reference guide] for repository queries with entities, or the xref:quarkus-data-hibernate-getting-started.adoc[Getting Started with Quarkus Data Hibernate] guide to learn about entity mapping."
-msgstr ""
+msgstr "También puede utilizar SQL nativo con entidades mapeadas. Consulte la xref:quarkus-data-hibernate.adoc#repositories[guía de referencia de Quarkus Data Hibernate] para conocer las consultas al repositorio con entidades, o la guía xref:quarkus-data-hibernate-getting-started.adoc[«Introducción a Quarkus Data Hibernate»] para obtener información sobre el mapeo de entidades."
 
 msgid "Prerequisites"
 msgstr "Requisitos previos"
 
+#, fuzzy
 msgid "To complete this guide, you need:"
-msgstr ""
+msgstr "Para completar esta guía, necesitas:"
 
+#, fuzzy
 msgid "Roughly 15 minutes"
-msgstr ""
+msgstr "Aproximadamente 15 minutos"
 
+#, fuzzy
 msgid "An IDE"
-msgstr ""
+msgstr "Un IDE"
 
+#, fuzzy
 msgid "JDK {jdk-version-earliest}+ installed with `JAVA_HOME` configured appropriately"
-msgstr ""
+msgstr "JDK {jdk-version-earliest} instalado con `JAVA_HOME` configurado correctamente"
 
+#, fuzzy
 msgid "Apache Maven {maven-version}"
-msgstr ""
+msgstr "Apache Maven {versión de Maven}"
 
+#, fuzzy
 msgid "A working container runtime (Docker or xref:podman.adoc[Podman])"
-msgstr ""
+msgstr "Un tiempo de ejecución de contenedores que funcione (Docker o  link:podman.html[Podman])"
 
+#, fuzzy
 msgid "Optionally the xref:cli-tooling.adoc[Quarkus CLI] if you want to use it"
-msgstr ""
+msgstr "Opcionalmente, el  link:cli-tooling.html[CLI de Quarkus] si quieres usarlo"
 
 msgid "Introduction"
 msgstr "Introducción"
 
+#, fuzzy
 msgid ""
 "You're working on a physical bookstore website, in which you want users to be able to browse books with titles.\n"
 "In this tutorial, we won't deal with the frontend and the user interface, we just want to connect to the database."
-msgstr ""
+msgstr "Está trabajando en la página web de una librería física, en la que desea que los usuarios puedan buscar libros por título. En este tutorial no nos ocuparemos del front-end ni de la interfaz de usuario; solo queremos conectarnos a la base de datos."
 
+#, fuzzy
 msgid "We'll start this tutorial by creating a new empty Quarkus application:"
-msgstr ""
+msgstr "Comenzaremos este tutorial creando una nueva aplicación Quarkus vacía:"
 
 msgid "CLI"
 msgstr "CLI"
 
+#, fuzzy
 msgid "To create a Gradle project, add the `--gradle` or `--gradle-kotlin-dsl` option."
-msgstr ""
+msgstr "Para crear un proyecto Gradle, añada la opción `--gradle` o `--gradle-kotlin-dsl`."
 
+#, fuzzy
 msgid "For more information about how to install and use the Quarkus CLI, see the xref:cli-tooling.adoc[Quarkus CLI] guide."
-msgstr ""
+msgstr "_Para más información sobre cómo instalar la CLI de Quarkus y utilizarla, por favor, consulte &lt;a href=\"cli-tooling.html\"&gt;la guía de la CLI de Quarkus&lt;/a&gt;_."
 
 msgid "Maven"
 msgstr "Maven"
 
+#, fuzzy
 msgid "To create a Gradle project, add the `-DbuildTool=gradle` or `-DbuildTool=gradle-kotlin-dsl` option."
-msgstr ""
+msgstr "Para crear un proyecto Gradle, añada la opción `-DbuildTool=gradle` o `-DbuildTool=gradle-kotlin-dsl`."
 
+#, fuzzy
 msgid "For Windows users:"
-msgstr ""
+msgstr "Para usuarios de Windows:"
 
+#, fuzzy
 msgid "If using cmd, (don't use backward slash `\\` and put everything on the same line)"
-msgstr ""
+msgstr "Si utiliza cmd, (no utilice la barra diagonal inversa `\\` y póngalo todo en la misma línea)"
 
+#, fuzzy
 msgid "If using Powershell, wrap `-D` parameters in double quotes e.g. `\"-DprojectArtifactId={create-app-artifact-id}\"`"
-msgstr ""
+msgstr "Si utiliza Powershell, encierre los parámetros de `-D` entre comillas dobles, por ejemplo. `\"-DprojectArtifactId={create-app-artifact-id}\"`"
 
+#, fuzzy
 msgid "Then let's import the extensions:"
-msgstr ""
+msgstr "A continuación, importemos las extensiones:"
 
+#, fuzzy
 msgid ""
 "The first dependency, `quarkus-data-hibernate`, provides Quarkus Data Hibernate's database access APIs and integration with Quarkus.\n"
 "The second dependency, `quarkus-jdbc-postgresql`, is the JDBC driver that tells Quarkus how to talk to a PostgreSQL database.\n"
 "This tutorial uses blocking database access, which requires a JDBC driver.\n"
 "For other databases, choose the corresponding `quarkus-jdbc-*` driver (see xref:datasource.adoc#configure-a-jdbc-datasource[Configure a JDBC datasource]) and adapt the SQL initialization script below to that database's syntax."
-msgstr ""
+msgstr "La primera dependencia, `«quarkus-data-hibernate»` , proporciona las API de acceso a bases de datos de Quarkus Data Hibernate y la integración con Quarkus. La segunda dependencia, `«quarkus-jdbc-postgresql»` , es el controlador JDBC que indica a Quarkus cómo comunicarse con una base de datos PostgreSQL. Este tutorial utiliza el acceso bloqueante a la base de datos, lo que requiere un controlador JDBC. Para otras bases de datos, elija el controlador `quarkus-jdbc-*` correspondiente (véase xref:datasource.adoc#configure-a-jdbc-datasource[«Configurar una fuente de datos JDBC] ») y adapte el script de inicialización SQL que figura a continuación a la sintaxis de dicha base de datos."
 
 msgid "Configuration"
 msgstr "Configuración"
 
+#, fuzzy
 msgid ""
 "Quarkus Data Hibernate uses the Quarkus Data annotation processor, which reads your repository interfaces at compile time and generates implementation classes.\n"
 "These generated classes are compiled together with your code and wired up automatically by Quarkus. They are also simple to read, in case you want to understand how it works internally."
-msgstr ""
+msgstr "Quarkus Data Hibernate utiliza el procesador de anotaciones de Quarkus Data, que lee las interfaces de su repositorio en tiempo de compilación y genera clases de implementación. Estas clases generadas se compilan junto con su código y Quarkus las integra automáticamente. Además, son fáciles de leer, por si desea comprender cómo funciona internamente."
 
+#, fuzzy
 msgid ""
 "To enable it, add the annotation processor configuration to your build file.\n"
 "For Maven, merge the configuration into the existing `maven-compiler-plugin` entry:"
-msgstr ""
+msgstr "Para activarlo, añada la configuración del procesador de anotaciones a su archivo de compilación. En el caso de Maven, incorpore la configuración a la entrada existente `de «maven-compiler-plugin` »:"
 
+#, fuzzy
 msgid "Now run xref:continuous-testing.adoc[Quarkus continuous testing] from the project directory in a separate tab of your terminal:"
-msgstr ""
+msgstr "Ahora ejecute xref:continuous-testing.adoc[las pruebas continuas de Quarkus] desde el directorio del proyecto en una pestaña independiente de su terminal:"
 
+#, fuzzy
 msgid "If you are not using the Quarkus CLI, run `./mvnw quarkus:test` with Maven or `./gradlew quarkusTest` with Gradle."
-msgstr ""
+msgstr "Si no está utilizando la CLI de Quarkus, ejecute `./mvnw quarkus:test` con Maven o `./gradlew quarkusTest` con Gradle."
 
+#, fuzzy
 msgid "You don't need to restart Quarkus testing, it will re-run tests continuously after every change."
-msgstr ""
+msgstr "No es necesario que reinicie las pruebas de Quarkus, ya que estas se volverán a ejecutar de forma continua tras cada cambio."
 
+#, fuzzy
 msgid "Database initialization"
-msgstr ""
+msgstr "Inicialización de la base de datos"
 
+#, fuzzy
 msgid ""
 "Since we're writing raw SQL without entity mapping, we'll create the schema and sample data ourselves.\n"
 "Create a `schema.sql` file in `src/main/resources/`.\n"
 "Hibernate ORM automatically runs this script during schema initialization in dev and test modes."
-msgstr ""
+msgstr "Dado que estamos escribiendo código SQL sin mapeo de entidades, crearemos nosotros mismos el esquema y los datos de ejemplo. Cree un archivo `schema.sql` en `la carpeta src/main/resources/.` El ORM de Hibernate ejecuta automáticamente este script durante la inicialización del esquema en los modos de desarrollo y prueba."
 
+#, fuzzy
 msgid "This SQL script creates sequences for ID generation and the `Publisher` and `Book` tables."
-msgstr ""
+msgstr "Este script SQL crea secuencias para la generación de identificadores, así como las tablas `«Publisher` » y `«Book` »."
 
+#, fuzzy
 msgid ""
 "Next, create a `data.sql` file in `src/main/resources/` to load the sample data.\n"
 "Hibernate ORM automatically runs this script after schema initialization in dev and test modes."
-msgstr ""
+msgstr "A continuación, cree un archivo `data.sql` en `la carpeta src/main/resources/` para cargar los datos de ejemplo. Hibernate ORM ejecuta automáticamente este script tras la inicialización del esquema en los modos de desarrollo y prueba."
 
+#, fuzzy
 msgid ""
 "This SQL script inserts sample data.\n"
 "Each book is linked to a publisher.\n"
 "The final statements set each sequence to the largest imported ID, so the next generated ID follows the sample data even if you add more rows to the script."
-msgstr ""
+msgstr "Este script SQL inserta datos de ejemplo. Cada libro está vinculado a una editorial. Las instrucciones finales establecen cada secuencia en el ID más alto importado, de modo que el siguiente ID generado siga la secuencia de los datos de ejemplo, incluso si añade más filas al script."
 
+#, fuzzy
 msgid "See xref:hibernate-orm.adoc#sql-init-scripts[SQL init scripts] for more details about schema and data initialization."
-msgstr ""
+msgstr "Consulte xref:hibernate-orm.adoc#sql-init-scripts[los scripts de inicialización de SQL] para obtener más detalles sobre la inicialización del esquema y de los datos."
 
+#, fuzzy
 msgid "Querying data"
-msgstr ""
+msgstr "Consulta de datos"
 
+#, fuzzy
 msgid "Create a file called `Library.java` in the package `org.acme` to query books by title:"
-msgstr ""
+msgstr "Cree un archivo llamado `Library.java` en el paquete `org.acme` para consultar libros por título:"
 
+#, fuzzy
 msgid "A repository interface that groups all your query methods for books. The annotation processor generates the implementation for you."
-msgstr ""
+msgstr "Una interfaz de repositorio que agrupa todos sus métodos de consulta para libros. El procesador de anotaciones genera la implementación por usted."
 
+#, fuzzy
 msgid "A Java record that maps to the columns returned by the SQL query. The selected columns match the record components in name and type."
-msgstr ""
+msgstr "Un registro de Java que se corresponde con las columnas devueltas por la consulta SQL. Las columnas seleccionadas coinciden con los componentes del registro en cuanto a nombre y tipo."
 
+#, fuzzy
 msgid "`@NativeQuery` sends raw SQL to the database. The `:title` syntax is a named parameter, it avoids SQL injection attacks."
-msgstr ""
+msgstr "`@NativeQuery` envía código SQL sin procesar a la base de datos. La sintaxis `«:title»` es un parámetro con nombre, lo que evita los ataques de inyección de SQL."
 
+#, fuzzy
 msgid "The method signature defines the parameters."
-msgstr ""
+msgstr "La firma del método define los parámetros."
 
+#, fuzzy
 msgid "We can now create a test in `src/test/java/org/acme/LibraryTest.java` that will check everything is working correctly:"
-msgstr ""
+msgstr "Ahora podemos crear una prueba en `src/test/java/org/acme/LibraryTest.java` que compruebe que todo funciona correctamente:"
 
+#, fuzzy
 msgid "`@QuarkusTest` starts the full Quarkus application for the test, including the database and Dev Services. The data from `data.sql` is loaded automatically."
-msgstr ""
+msgstr "`@QuarkusTest` inicia la aplicación Quarkus completa para la prueba, incluyendo la base de datos y Dev Services. Los datos de `data.sql` se cargan automáticamente."
 
+#, fuzzy
 msgid "We inject our `Library` just like we would in application code."
-msgstr ""
+msgstr "Inyectamos nuestra `biblioteca` tal y como lo haríamos en el código de la aplicación."
 
+#, fuzzy
 msgid "We query for a book we know exists in `data.sql` and verify it's returned."
-msgstr ""
+msgstr "Realizamos una consulta sobre un libro que sabemos que existe en `«data.sql»` y comprobamos que aparece en los resultados."
 
+#, fuzzy
 msgid "If you have continuous testing running in another terminal, these tests will run automatically as soon as you save the file."
-msgstr ""
+msgstr "Si tiene pruebas continuas en ejecución en otra terminal, estas pruebas se ejecutarán automáticamente en cuanto guarde el archivo."
 
+#, fuzzy
 msgid "Updating data"
-msgstr ""
+msgstr "Actualización de datos"
 
+#, fuzzy
 msgid ""
 "Native SQL can also modify rows without mapped entities.\n"
 "Add an `updatePrice` method to `Library`:"
-msgstr ""
+msgstr "El SQL nativo también permite modificar filas sin entidades mapeadas. Añada un método ``updatePrice` ` a la clase ` `Library` `:"
 
+#, fuzzy
 msgid ""
 "The method returns the number of updated rows.\n"
 "Both arguments are bound as query parameters, just as in the title query."
-msgstr ""
+msgstr "El método devuelve el número de filas actualizadas. Ambos argumentos se vinculan como parámetros de consulta, al igual que en la consulta del título."
 
+#, fuzzy
 msgid ""
 "Write operations require a transaction.\n"
 "In application code, invoke the repository from a CDI bean method annotated with `jakarta.transaction.Transactional`; see xref:transaction.adoc[Using transactions in Quarkus]."
-msgstr ""
+msgstr "Las operaciones de escritura requieren una transacción. En el código de la aplicación, llame al repositorio desde un método de un bean CDI anotado con ``jakarta.transaction.Transactional` `; consulte xref:transaction.adoc[«Uso de transacciones en Quarkus] »."
 
+#, fuzzy
 msgid ""
 "For the test, use `@TestTransaction` to run the update and verification in a transaction that is rolled back after the test.\n"
 "This keeps the sample data unchanged for other tests and subsequent continuous-testing runs.\n"
 "Add this import to `LibraryTest`:"
-msgstr ""
+msgstr "Para la prueba, utilice `@TestTransaction` para ejecutar la actualización y la verificación en una transacción que se revierta tras la prueba. De este modo, los datos de ejemplo permanecen inalterados para otras pruebas y para las ejecuciones posteriores de pruebas continuas. Añada esta importación a `LibraryTest` :"
 
+#, fuzzy
 msgid "Then add the following test method:"
-msgstr ""
+msgstr "A continuación, añada el siguiente método de prueba:"
 
+#, fuzzy
 msgid "The tests now cover reading rows, handling an empty result, and updating a row using native SQL."
-msgstr ""
+msgstr "Las pruebas abarcan ahora la lectura de filas, el tratamiento de un resultado vacío y la actualización de una fila mediante SQL nativo."

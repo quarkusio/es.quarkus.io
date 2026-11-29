@@ -93,42 +93,49 @@ msgstr "todos los archivos de texto del directorio `bar/` y sus subdirectorios."
 msgid "Using a configuration file"
 msgstr "Uso de un archivo de configuración"
 
+#, fuzzy
 msgid ""
 "If you prefer relying on the GraalVM infrastructure directly,\n"
 "you can also create a link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/[reachability-metadata.json] file with a `resources` section defining which resources should be included.\n"
 "This file should be placed under the `src/main/resources/META-INF/native-image/<group-id>/<artifact-id>` folder.\n"
 "This way it will be automatically parsed by the native build, without additional configuration."
-msgstr ""
+msgstr "Si prefiere recurrir directamente a la infraestructura de GraalVM, también puede crear un archivo link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/[«reachability-metadata.json»] con una sección `«resources»` en la que se definan los recursos que deben incluirse. Este archivo debe colocarse en la carpeta `src/main/resources/META-INF/native-image/<group-id>/<artifact-id>` . De este modo, la compilación nativa lo analizará automáticamente, sin necesidad de configuración adicional."
 
 #, fuzzy
 msgid "Relying on the GraalVM infrastructure means that you are responsible for keeping the configuration file up to date as new Mandrel and GraalVM versions are released."
 msgstr "Confiar en la infraestructura de GraalVM significa que usted es responsable de mantener el archivo de configuración actualizado a medida que se publican nuevas versiones de Mandrel y GraalVM."
 
+#, fuzzy
 msgid "Note that the `reachability-metadata.json` file will be overwritten by Quarkus if placed directly under `src/main/resources/META-INF/native-image/` as Quarkus generates its own configuration files in this directory."
-msgstr ""
+msgstr "Tenga en cuenta que Quarkus sobrescribirá el archivo `reachability-metadata.json` si se coloca directamente en la `carpeta src/main/resources/META-INF/native-image/` , ya que Quarkus genera sus propios archivos de configuración en este directorio."
 
+#, fuzzy
 msgid ""
 "Legacy individual configuration files (`resource-config.json`, `reflect-config.json`, `proxy-config.json`, `jni-config.json`, `serialization-config.json`) are not supported by Quarkus. Use the unified `reachability-metadata.json` format.\n"
 "Quarkus automatically generates `reachability-metadata.json` files for native image compilation."
-msgstr ""
+msgstr "Quarkus no admite los archivos de configuración individuales heredados ( `resource-config.json` , `reflect-config.json` , `proxy-config.json` , `jni-config.json` , `serialization-config.json` ). Utilice el formato unificado `reachability-metadata.json` . Quarkus genera automáticamente archivos `reachability-metadata.json` para la compilación de imágenes nativas."
 
 #, fuzzy
 msgid "An example of such a file is the following:"
 msgstr "Un ejemplo de archivo de este tipo es el siguiente:"
 
+#, fuzzy
 msgid ""
 "The glob patterns use the same syntax as `quarkus.native.resources.includes`.\n"
 "Here we include all the XML files located under `META-INF` and JSON files located under `config` into the native executable."
-msgstr ""
+msgstr "Los patrones «glob» utilizan la misma sintaxis que `«quarkus.native.resources.includes` ». Aquí incluimos en el ejecutable nativo todos los archivos XML ubicados en `la carpeta META-INF` y todos los archivos JSON ubicados en `la carpeta config` ."
 
+#, fuzzy
 msgid "Avoid using highly generic patterns like `**/*.xml` without a preceding literal directory. Overly broad patterns starting with a globstar `**` force GraalVM to scan the entire classpath, which can significantly increase build times and bloat the final native executable size. Too generic, globstar beginning globs will trigger a GraalVM warning during the build:"
-msgstr ""
+msgstr "Evite utilizar patrones demasiado genéricos, como `*/*.xml*` , *sin un directorio literal previo. Los patrones excesivamente amplios que comienzan con el símbolo de comodín «*» ( )* obligan a GraalVM a escanear toda la ruta de clases, lo que puede aumentar considerablemente los tiempos de compilación y aumentar el tamaño del ejecutable nativo final. Los patrones demasiado genéricos que comienzan con el símbolo de comodín «*» provocarán una advertencia de GraalVM durante la compilación:"
 
+#, fuzzy
 msgid "`Warning: Pattern: **/*.xml contains ** without previous literal. This pattern is too generic and therefore can match many resources. Please make the pattern more specific by adding non-generic level before ** level.`"
-msgstr ""
+msgstr "`Advertencia: El patrón *«/.xml» contiene un carácter sin que vaya precedido de un literal. Este patrón es demasiado genérico y, por lo tanto, puede coincidir con muchos recursos. Por favor, especifique más el patrón añadiendo un nivel no genérico antes del* nivel *«** ».`"
 
+#, fuzzy
 msgid "For more information about this topic, see the link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/#resources[GraalVM Accessing Resources in Native Image] guide."
-msgstr ""
+msgstr "Para obtener más información sobre este tema, consulte la guía link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/#resources[«Acceso a recursos en Native Image» de GraalVM] ."
 
 #, fuzzy
 msgid "Registering for reflection"
@@ -190,37 +197,43 @@ msgstr "Esta función es muy útil cuando se utilizan bibliotecas de terceros co
 msgid "Note: By default the `@RegisterForReflection` annotation will also register any potential nested classes for reflection. If you want to avoid this behavior, you can set the `ignoreNested` attribute to `true`."
 msgstr "Nota: Por defecto, la anotación `@RegisterForReflection` también registrará cualquier clase potencial anidada para la reflexión. Si desea evitar este comportamiento, puede establecer el atributo `ignoreNested` en `true` ."
 
+#, fuzzy
 msgid ""
 "By default, `@RegisterForReflection` registers declared members, not members inherited from superclasses.\n"
 "You can set `registerFullHierarchy = true` to register the class hierarchy and dependencies, but the default hierarchy traversal excludes most JDK types, including `java.lang.Throwable`.\n"
 "Register such types explicitly when their members require reflective access."
-msgstr ""
+msgstr "De forma predeterminada, `@RegisterForReflection` registra los miembros declarados, no los heredados de las superclases. Puede establecer `registerFullHierarchy = true` para registrar la jerarquía de clases y las dependencias; sin embargo, el recorrido predeterminado de la jerarquía excluye la mayoría de los tipos del JDK, incluido `java.lang.Throwable` . Registre dichos tipos de forma explícita cuando sus miembros requieran acceso reflexivo."
 
+#, fuzzy
 msgid ""
 "The Jackson extension registers the public methods of `Throwable` and `StackTraceElement` for exception serialization in native executables.\n"
 "Custom exception subclasses still need reflection registration for their own properties when they cannot be inferred at build time.\n"
 "This also applies to custom exception types used as causes or suppressed exceptions."
-msgstr ""
+msgstr "La extensión Jackson registra los métodos públicos de ``Throwable`` y ``StackTraceElement`` para la serialización de excepciones en ejecutables nativos. Las subclases de excepciones personalizadas siguen necesitando un registro mediante reflexión para sus propias propiedades cuando estas no pueden inferirse en el momento de la compilación. Esto también se aplica a los tipos de excepciones personalizados que se utilizan como causas o como excepciones suprimidas."
 
 #, fuzzy
 msgid "You can also use a configuration file to register classes for reflection, if you prefer relying on the GraalVM infrastructure."
 msgstr "Puede utilizar un archivo de configuración para registrar las clases para la reflexión."
 
+#, fuzzy
 msgid ""
 "The legacy `reflect-config.json` file is deprecated.\n"
 "Use `reachability-metadata.json` with a `reflection` section instead."
-msgstr ""
+msgstr "El archivo `«reflect-config.json»` heredado ha quedado obsoleto. Utilice en su lugar el archivo `«reachability-metadata.json»` con una sección `de reflexión` ."
 
+#, fuzzy
 msgid "As an example, in order to register all methods of class `com.acme.MyClass` for reflection, we create `reachability-metadata.json` under `src/main/resources/META-INF/native-image/<group-id>/<artifact-id>`:"
-msgstr ""
+msgstr "A modo de ejemplo, para registrar todos los métodos de la clase `com.acme.MyClass` para la reflexión, creamos `el archivo reachability-metadata.json` en la ruta `src/main/resources/META-INF/native-image/<group-id>/<artifact-id>` :"
 
+#, fuzzy
 msgid "For more information about the format of this file, see the link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/[GraalVM Reachability Metadata] guide."
-msgstr ""
+msgstr "Para obtener más información sobre el formato de este archivo, consulte la guía link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/[de metadatos de accesibilidad de GraalVM] ."
 
+#, fuzzy
 msgid ""
 "Place the configuration file under the `src/main/resources/META-INF/native-image/<group-id>/<artifact-id>` folder.\n"
 "This way it will be automatically parsed by the native build, without additional configuration."
-msgstr ""
+msgstr "Coloque el archivo de configuración en la carpeta `src/main/resources/META-INF/native-image/<group-id>/<artifact-id>` . De este modo, la compilación nativa lo analizará automáticamente, sin necesidad de configuración adicional."
 
 #, fuzzy
 msgid "Registering for proxy"
@@ -238,8 +251,9 @@ msgstr "Tenga en cuenta que se registrarán `MyInterface` y todas sus superinter
 msgid "Also, in case the interface is in a third-party jar, you can do it by using an empty class that will host the `@RegisterForProxy` for it."
 msgstr "Además, en caso de que la interfaz se encuentre en un tarro de terceros, puede hacerlo utilizando una clase vacía que alojará el `@RegisterForProxy` para ella."
 
+#, fuzzy
 msgid "Note that the order of the specified proxy interfaces is significant. For more information, see link:{jdk-javadocs-url}/java.base/java/lang/reflect/Proxy.html[Proxy javadoc]."
-msgstr ""
+msgstr "Tenga en cuenta que el orden de las interfaces proxy especificadas es importante. Para obtener más información, consulte la documentación link:{jdk-javadocs-url}/java.base/java/lang/reflect/Proxy.html[de Javadoc sobre Proxy] ."
 
 #, fuzzy
 msgid "Registering resource bundles and resource files"
@@ -317,15 +331,17 @@ msgstr "Al escribir una aplicación nativa tendrás que definir las clases proxy
 msgid "In such a situation, the error you might encounter is:"
 msgstr "En tal situación, el error que puede encontrar es:"
 
+#, fuzzy
 msgid ""
 "The legacy `proxy-config.json` file and `-H:DynamicProxyConfigurationFiles`/`-H:DynamicProxyConfigurationResources` options are deprecated.\n"
 "Use `reachability-metadata.json` with a `proxy` section instead."
-msgstr ""
+msgstr "El archivo `proxy-config.json` heredado y las opciones `-H:DynamicProxyConfigurationFiles` `y -H:DynamicProxyConfigurationResources` han quedado obsoletas. Utilice en su lugar `el archivo reachability-metadata.json` con una sección `«proxy` »."
 
+#, fuzzy
 msgid ""
 "To solve the issue you can create a `reachability-metadata.json` file under the `src/main/resources/META-INF/native-image/<group-id>/<artifact-id>` folder with a `proxy` section.\n"
 "For more information about the format, see the link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/[GraalVM Reachability Metadata] guide."
-msgstr ""
+msgstr "Para resolver el problema, puede crear un archivo `«reachability-metadata.json»` en la carpeta `«src/main/resources/META-INF/native-image/<group-id>/<artifact-id>` » con una sección `«proxy` ». Para obtener más información sobre el formato, consulte la guía link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/[de metadatos de accesibilidad de GraalVM] ."
 
 #, fuzzy
 msgid "Alternatively, you can create a quarkus extension and register the proxy classes as described in <<managing-proxy-classes-extension>>."
@@ -508,15 +524,17 @@ msgstr "Quarkus hace que el registro de la reflexión en una extensión sea una 
 msgid "To register a class for reflection, one would need to create a Quarkus processor class and add a build step that registers reflection:"
 msgstr "Para registrar una clase para la reflexión, habría que crear una clase de procesador Quarkus y añadir un paso de construcción que registre la reflexión:"
 
+#, fuzzy
 msgid "For more information about reflection in GraalVM, see the link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/#reflection[GraalVM Reflection in Native Image] guide."
-msgstr ""
+msgstr "Para obtener más información sobre la reflexión en GraalVM, consulte la guía link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/#reflection[«GraalVM Reflection in Native Image] »."
 
 #, fuzzy
 msgid "In the context of an extension, Quarkus eliminates the need for a JSON configuration file by allowing extension authors to specify a `NativeImageResourceBuildItem`:"
 msgstr "En el contexto de una extensión, Quarkus elimina la necesidad de un archivo de configuración JSON permitiendo a los autores de la extensión especificar un `NativeImageResourceBuildItem`:"
 
+#, fuzzy
 msgid "For more information about GraalVM resource handling in native executables, see the link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/#resources[GraalVM Accessing Resources in Native Image] guide."
-msgstr ""
+msgstr "Para obtener más información sobre la gestión de recursos de GraalVM en ejecutables nativos, consulte la guía link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/#resources[de GraalVM «Acceso a recursos en Native Image] »."
 
 #, fuzzy
 msgid "Delay class initialization"
@@ -542,15 +560,17 @@ msgstr "Del mismo modo, Quarkus permite a los autores de extensiones registrar u
 msgid "This will allow Quarkus to generate the necessary configuration for handling the proxy class."
 msgstr "Esto permitirá a Quarkus generar la configuración necesaria para manejar la clase proxy."
 
+#, fuzzy
 msgid "Alternatively, you may create a `reachability-metadata.json` file as described in <<managing-proxy-classes-app>>."
-msgstr ""
+msgstr "Como alternativa, puede crear un archivo `«reachability-metadata.json»` tal y como se describe en <<managing-proxy-classes-app>> ."
 
 #, fuzzy
 msgid "In both cases the configuration will be automatically parsed by the native build, without additional configuration."
 msgstr "En ambos casos la configuración será analizada automáticamente por la compilación nativa, sin configuración adicional."
 
+#, fuzzy
 msgid "For more information about using Proxy Classes in native executables, see the https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/#reflection[GraalVM reflection metadata], which also covers dynamic proxies."
-msgstr ""
+msgstr "Para obtener más información sobre el uso de clases proxy en ejecutables nativos, consulte los link:https://www.graalvm.org/{graalvm-docs-version}/reference-manual/native-image/metadata/#reflection[metadatos de reflexión de GraalVM] , donde también se tratan los proxies dinámicos."
 
 #, fuzzy
 msgid "Logging with Native Image"
