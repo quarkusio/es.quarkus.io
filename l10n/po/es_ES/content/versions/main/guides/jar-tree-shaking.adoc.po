@@ -59,11 +59,13 @@ msgid ""
 "Roots include the application main class, all generated classes, classes registered for reflection or JNI access (by extensions or in `reflect-config.json` and `jni-config.json` files under `META-INF/native-image`), and service provider implementations."
 msgstr "El análisis comienza recopilando las clases raíz, es decir, aquellas que deben conservarse independientemente de las referencias del código byte. Entre las clases raíz se incluyen la clase principal de la aplicación, todas las clases generadas, las clases registradas para reflexión o acceso JNI (mediante extensiones o en los archivos `reflect-config.json` y `jni-config.json` ubicados en `META-INF/native-image` ) y las implementaciones de proveedores de servicios."
 
+#. mt: deepl
+#, fuzzy
 msgid ""
 "A `reflect-config.json` or `jni-config.json` file bundled in a dependency describes what the code of that dependency accesses dynamically, so the classes it lists are roots only if a class of that dependency is reachable from other roots.\n"
 "Being listed in its own configuration does not make the dependency reachable, so the configuration of an unused dependency does not keep any classes.\n"
 "The classes are unconditional roots if the dependency is excluded from tree shaking, or if it contains no classes (e.g. an artifact bundling configuration for other libraries)."
-msgstr ""
+msgstr "Un archivo `«reflect-config.json»` o `«jni-config.json»` incluido en una dependencia describe a qué accede dinámicamente el código de dicha dependencia, por lo que las clases que enumera solo se consideran raíces si se puede acceder a una clase de esa dependencia desde otras raíces. El hecho de aparecer en su propia configuración no hace que la dependencia sea accesible, por lo que la configuración de una dependencia no utilizada no incluye ninguna clase. Las clases son raíces incondicionales si la dependencia queda excluida del «tree shaking» o si no contiene clases (por ejemplo, un artefacto que agrupa configuraciones de otras bibliotecas)."
 
 #. mt: deepl
 #, fuzzy
@@ -100,11 +102,13 @@ msgstr "Referencias a clases que aparecen en valores de anotación y firmas de t
 msgid "ServiceLoader / SPI"
 msgstr "ServiceLoader / SPI"
 
+#. mt: deepl
+#, fuzzy
 msgid ""
 "`ServiceLoader.load()` calls where the service interface is a compile-time constant, and implementations listed in `META-INF/services` files.\n"
 "Implementations of a JDK service interface are always kept, since JDK code is not analyzed; those of other service interfaces are kept once the interface is reachable.\n"
 "Implementations of a service interface that is not on the class path are removed, since they can never be loaded."
-msgstr ""
+msgstr "Las llamadas a `ServiceLoader.load()` en las que la interfaz de servicio es una constante en tiempo de compilación y las implementaciones que figuran en los archivos `META-INF/services` . Las implementaciones de una interfaz de servicio del JDK siempre se conservan, ya que el código del JDK no se analiza; las de otras interfaces de servicio se conservan siempre que se pueda acceder a la interfaz. Se eliminan las implementaciones de una interfaz de servicio que no se encuentre en la ruta de clases, ya que nunca podrán cargarse."
 
 #, fuzzy
 msgid "Dynamic class loading"
@@ -118,8 +122,10 @@ msgstr "`Class.forName()` , `ClassLoader.loadClass()` , y `MethodHandles.Lookup.
 msgid "Reflection, JNI, and service provider registrations"
 msgstr "Registros de Reflection, JNI y proveedores de servicios"
 
+#. mt: deepl
+#, fuzzy
 msgid "Classes registered by extensions for reflection (`ReflectiveClassBuildItem`, `ReflectiveFieldBuildItem`, `ReflectiveMethodBuildItem`), JNI runtime access (`JniRuntimeAccessBuildItem`, `JniRuntimeAccessFieldBuildItem`, `JniRuntimeAccessMethodBuildItem`), and service providers (`ServiceProviderBuildItem`) are treated as root classes, see <<root-collection>>. Weak reflective registrations are excluded — they are only preserved if bytecode analysis independently reaches them — unless they are forced to be unconditional with `ForceNonWeakReflectiveClassBuildItem`. Conditional registrations (`ReflectiveClassConditionBuildItem`) are evaluated to a fixed point: a conditionally registered class becomes a root only when its condition type is reachable."
-msgstr ""
+msgstr "Las clases registradas mediante extensiones para la reflexión ( `ReflectiveClassBuildItem` , `ReflectiveFieldBuildItem` , `ReflectiveMethodBuildItem` ), el acceso en tiempo de ejecución a JNI ( `JniRuntimeAccessBuildItem` , `JniRuntimeAccessFieldBuildItem` , `JniRuntimeAccessMethodBuildItem` ) y los proveedores de servicios ( `ServiceProviderBuildItem` ) se tratan como clases raíz; véase <<root-collection>> . Se excluyen los registros reflexivos débiles —solo se conservan si el análisis del código byte llega a ellos de forma independiente—, a menos que se fuerce su carácter incondicional mediante `ForceNonWeakReflectiveClassBuildItem` . Los registros condicionales ( `ReflectiveClassConditionBuildItem` ) se evalúan hasta un punto fijo: una clase registrada de forma condicional se convierte en raíz únicamente cuando se puede acceder a su tipo de condición."
 
 #, fuzzy
 msgid "String constants"
@@ -153,10 +159,12 @@ msgstr "Una clase accesible conserva las clases miembro que declara. Estas se ha
 msgid "Multi-release JAR entries"
 msgstr "Entradas JAR multilanzamiento"
 
+#. mt: deepl
+#, fuzzy
 msgid ""
 "`META-INF/versions/N/` entries are analyzed, picking the highest version compatible with the application's target Java version. Entries targeting newer Java versions are also preserved when they are referenced by reachable higher-version code, ensuring the JAR works correctly when run on a newer JVM (e.g., native image built with Mandrel 25 while the app was compiled with JDK 21).\n"
 "The base entries and the entries targeting older Java versions stay in the JAR but are not analyzed, so classes referenced only by them may be removed. Running the application with multi-release JAR support disabled (`-Djdk.util.jar.enableMultiRelease=false`) is therefore not supported; if such a class is needed, keep it with `quarkus.package.jar.tree-shake.keep-classes`."
-msgstr ""
+msgstr "Se analizan las entradas `de «META-INF/versions/N/»` y se selecciona la versión más alta compatible con la versión de Java a la que está destinada la aplicación. Las entradas destinadas a versiones más recientes de Java también se conservan cuando son referenciadas por código de versión superior al que se puede acceder, lo que garantiza que el archivo JAR funcione correctamente al ejecutarse en una JVM más reciente (por ejemplo, una imagen nativa compilada con Mandrel 25, mientras que la aplicación se compiló con JDK 21). Las entradas básicas y las entradas destinadas a versiones anteriores de Java permanecen en el JAR, pero no se analizan, por lo que las clases a las que solo hacen referencia estas entradas pueden eliminarse. Por lo tanto, no se admite la ejecución de la aplicación con la compatibilidad con JAR de múltiples versiones desactivada ( `-Djdk.util.jar.enableMultiRelease=false` ); si se necesita una clase de este tipo, manténgala con `quarkus.package.jar.tree-shake.keep-classes` ."
 
 #, fuzzy
 msgid "JBoss Logging companions"
@@ -294,8 +302,10 @@ msgstr "Cuando se habilita el «tree-shaking» para una compilación nativa, est
 msgid "In addition to the <<root-collection,roots of all builds>>, the tree-shaker keeps the following classes when building a native executable:"
 msgstr "Además de los xref:root-collection[componentes básicos de todas las compilaciones] , Tree Shaker conserva las siguientes clases al compilar un ejecutable nativo:"
 
+#. mt: deepl
+#, fuzzy
 msgid "GraalVM Features: `--features` arguments in `native-image.properties` files and Features registered by extensions. `native-image` loads them, so a Feature bundled in a dependency also makes the reflection and JNI configuration of that dependency apply."
-msgstr ""
+msgstr "Características de GraalVM: los argumentos `--features` en los archivos `native-image.properties` y las características registradas por las extensiones. `native-image` las carga, por lo que una característica incluida en una dependencia hace que también se apliquen la configuración de reflexión y JNI de dicha dependencia."
 
 #. mt: deepl
 #, fuzzy
@@ -383,21 +393,29 @@ msgstr "Todas las clases de los artefactos excluidos se conservan independientem
 msgid "Extensions can also exclude artifacts programmatically by producing a `JarTreeShakeExcludedArtifactBuildItem`."
 msgstr "Las extensiones también pueden excluir artefactos mediante programación produciendo un `JarTreeShakeExcludedArtifactBuildItem` ."
 
+#. mt: deepl
+#, fuzzy
 msgid "Keeping specific classes"
-msgstr ""
+msgstr "Mantener clases específicas"
 
+#. mt: deepl
+#, fuzzy
 msgid "To keep individual dependency classes rather than whole artifacts, list them by their fully qualified binary names:"
-msgstr ""
+msgstr "Para conservar las clases de dependencia individuales en lugar de los artefactos completos, enumérelas por sus nombres binarios completos:"
 
+#. mt: deepl
+#, fuzzy
 msgid ""
 "Each listed class is treated as a root of the reachability analysis, so the classes it references, its supertypes and its member classes are kept as well.\n"
 "Member classes must be listed by their binary name (`Outer$Inner`), not their canonical name (`Outer.Inner`)."
-msgstr ""
+msgstr "Cada clase incluida en la lista se considera una raíz del análisis de accesibilidad, por lo que también se conservan las clases a las que hace referencia, sus supertipos y sus clases miembro. Las clases miembro deben figurar con su nombre binario ( `Outer$Inner` ), y no con su nombre canónico ( `Outer.Inner` )."
 
+#. mt: deepl
+#, fuzzy
 msgid ""
 "A listed class that is not a candidate for removal is reported with a warning at build time.\n"
 "This covers names not found among the runtime dependency classes, such as typos, as well as application classes and classes of excluded artifacts, which are never removed."
-msgstr ""
+msgstr "Las clases incluidas en la lista que no son candidatas a ser eliminadas se señalan con una advertencia en el momento de la compilación. Esto incluye los nombres que no se encuentran entre las clases de dependencia en tiempo de ejecución —como los errores ortográficos—, así como las clases de la aplicación y las clases de los artefactos excluidos, que nunca se eliminan."
 
 #, fuzzy
 msgid "Limitations"
@@ -447,11 +465,15 @@ msgstr "Si su aplicación lanza un `ClassNotFoundException` o `NoClassDefFoundEr
 msgid "Disable tree-shaking by setting `quarkus.package.jar.tree-shake.mode=none` to verify the issue goes away."
 msgstr "Desactive la agitación del árbol configurando `quarkus.package.jar.tree-shake.mode=none` para comprobar que el problema desaparece."
 
+#. mt: deepl
+#, fuzzy
 msgid "If it does, keep the missing class, which also keeps the classes it references:"
-msgstr ""
+msgstr "Si es así, mantenga la clase que falta, lo que también mantendrá las clases a las que hace referencia:"
 
+#. mt: deepl
+#, fuzzy
 msgid "If more classes from the same artifact turn out to be missing, exclude the whole artifact from tree-shaking instead:"
-msgstr ""
+msgstr "Si resulta que faltan más clases del mismo artefacto, excluya en su lugar todo el artefacto del proceso de «tree-shaking»:"
 
 #, fuzzy
 msgid "Please also report the issue so the analysis can be improved."
